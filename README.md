@@ -2,7 +2,7 @@
 
 Bản web: https://thai-binh-duong-1992.github.io/So-tay-can-thiep-tim-bam-sinh/
 
-Bản PDF (A5, 49 trang): thư mục Drive
+Bản PDF (A5, 66 trang): thư mục Drive
 https://drive.google.com/drive/folders/1TM3OEo4cjuF3pWiiamhMFEZE5xcCrBHe
 (tệp So-tay-can-thiep-tim-bam-sinh_12-2026.pdf)
 
