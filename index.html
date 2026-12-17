@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay can thiệp tim bẩm sinh</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16324f">
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CT tim bẩm sinh">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1b2430;--mut:#5b6675;--card:#fff;--ln:#d5dbe3;--navy:#16324f;--hi:#e8eef6;--fs:16px;
+--cA:#16324f;--cB:#b3261e;--cC:#1f5fa8;--cD:#2e7d32;--cE:#6b3fa0;--cF:#00796b;--cG:#c25a00;--cH:#7a4a2a;
+--warnbg:#fdecea;--warnc:#b3261e;--pendbg:#f3f0ff;--pendc:#4b3fa0;--clse:#2e5f8a;--clsa:#8a2e2e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1722;--ink:#e6ebf2;--mut:#9aa7b8;--card:#172232;--ln:#2a3a50;--hi:#22324a;
+--cA:#2f5f93;--cB:#b3261e;--cC:#1f5fa8;--cD:#2e7d32;--cE:#6b3fa0;--cF:#00796b;--cG:#c25a00;--cH:#8a5a38;
+--warnbg:#3a1b1b;--warnc:#ff8a80;--pendbg:#271f3d;--pendc:#cdbdf5;--clse:#7fb2ee;--clsa:#ff9a9a}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs);scroll-padding-top:64px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.view,.sx{--c:var(--navy)}
+@media (prefers-color-scheme:dark){.view,.sx{--c:var(--cA)}}
+.sA{--c:var(--cA)}.sB{--c:var(--cB)}.sC{--c:var(--cC)}.sD{--c:var(--cD)}.sE{--c:var(--cE)}.sF{--c:var(--cF)}.sG{--c:var(--cG)}.sH{--c:var(--cH)}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.top a.brand{color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+.tb svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+#q{width:min(34vw,240px);border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:.85rem;background:#fff;color:#1b2430}
+#res{position:fixed;top:52px;right:8px;left:8px;max-width:520px;margin-left:auto;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-height:70vh;overflow:auto;z-index:40}
+#res a{display:block;padding:9px 12px;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--ink)}
+#res a b{display:block;font-size:.9rem}#res a span{font-size:.75rem;color:var(--mut)}#res a small{display:block;font-size:.78rem;color:var(--mut)}
+#res p{padding:12px;color:var(--mut);font-size:.85rem}
+.layout{display:flex;max-width:1180px;margin:0 auto}
+nav#nav{width:290px;flex:none;position:sticky;top:48px;align-self:flex-start;height:calc(100vh - 48px);overflow:auto;padding:12px 10px 40px;border-right:1px solid var(--ln);font-size:.85rem}
+nav a{display:block;text-decoration:none;color:var(--ink)}
+.nh{font-weight:800;padding:6px 8px}
+.ng{margin:4px 0}.gt{font-weight:800;padding:6px 8px;border-radius:8px;display:flex!important;align-items:center;gap:8px}
+.gt i{width:11px;height:11px;border-radius:3px;background:var(--c,var(--navy));flex:none}
+.gi{padding:4px 8px 4px 27px;color:var(--mut);font-size:.8rem;line-height:1.3}
+nav a:hover,nav a.on{background:var(--hi)}
+main{flex:1;min-width:0;padding:14px 14px 80px}
+.view{max-width:780px;margin:0 auto}
+.vh{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--c);margin-bottom:8px;border-left:5px solid var(--c);padding-left:8px}
+.pg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 16px 12px;margin-bottom:14px;border-top:4px solid var(--c)}
+h1{font-size:1.32rem;line-height:1.2;color:var(--c);font-weight:800;margin-bottom:6px}
+@media (prefers-color-scheme:dark){h1,h3,.lab,.runhead{color:color-mix(in srgb,var(--c) 40%,#fff)}}
+h3{font-size:.98rem;font-weight:700;color:var(--c);margin:12px 0 4px}
+p{margin-bottom:8px}ul,ol{padding-left:20px;margin-bottom:8px}li{margin-bottom:3px}li::marker{color:var(--c)}
+.small{font-size:.86rem}.muted{color:var(--mut)}
+.tw{overflow-x:auto;margin:6px 0 10px}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.35}
+table.t th{background:var(--c);color:#fff;text-align:left;font-weight:700;padding:7px 8px}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.t tr:nth-child(even) td{background:var(--bg)}table.t td:first-child{font-weight:600}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.warn{background:var(--warnbg);border-left:5px solid #b3261e}.warn .lab{color:var(--warnc)}
+.note{background:var(--bg);border-left:5px solid var(--c)}
+.key{background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:5px solid var(--c)}
+.pend{background:var(--pendbg);border:1px dashed #9b7be0;color:var(--pendc)}.pend .lab{color:var(--pendc)}
+.lab{font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--c);display:block;margin-bottom:3px}
+.cls{display:inline-block;font-size:.7rem;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:5px;padding:0 5px;margin-left:3px;vertical-align:1px;white-space:nowrap}
+.cls.e{color:var(--clse);border-color:var(--clse)}.cls.a{color:var(--clsa);border-color:var(--clsa)}
+.th{display:inline-block;font-size:.68rem;font-weight:700;color:var(--mut);background:var(--bg);border-radius:5px;padding:0 5px;margin-left:3px;white-space:nowrap}
+.formula{font-weight:600;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0}
+ul.chk{list-style:none;padding-left:0}ul.chk li{padding-left:24px;position:relative;margin-bottom:6px}
+ul.chk li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border:2px solid var(--c);border-radius:4px}
+.num{display:grid;grid-template-columns:30px 1fr;gap:8px;margin-bottom:8px}
+.num .n{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+ol.refs{padding-left:22px;font-size:.84rem;line-height:1.45}ol.refs li{margin-bottom:7px;word-break:break-word}
+ol.refs a,.src a{color:inherit}
+.src{font-size:.72rem;color:var(--mut);border-top:1px solid var(--ln);padding-top:6px;margin:10px 0 0}
+.cover{background:var(--navy);color:#fff;border-radius:16px;padding:20px 18px;position:relative;overflow:hidden;margin-bottom:12px}
+.cover svg{display:block;width:calc(100% + 36px);margin:18px -18px 0;height:64px}
+.cover .chip{display:inline-block;background:#fffdf8;border-radius:8px;padding:7px 10px}.cover .chip img{height:42px;display:block}
+.cover .org{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600;margin-top:14px}
+.cover .t1{font-size:.9rem;font-weight:600;margin-top:26px;letter-spacing:.04em}
+.cover .t2{font-size:1.9rem;line-height:1.1;color:#fff;margin:4px 0 10px}
+.cover .t3{opacity:.92;margin-bottom:10px;font-size:.92rem}
+.cover .badge{display:inline-block;background:#e5484d;color:#fff;font-weight:700;font-size:.75rem;padding:5px 10px;border-radius:6px}
+.cover .bot{font-size:.76rem;opacity:.85;border-top:1px solid rgba(255,255,255,.3);padding-top:10px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:10px}.g3{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}
+.card b{width:28px;height:28px;border-radius:7px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.pdf{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-bottom:12px}
+@media (prefers-color-scheme:dark){.pdf{background:var(--cA)}}
+.only-m{display:none}
+@media (max-width:860px){
+ .only-m{display:inline-block}nav#nav{position:fixed;left:0;top:48px;bottom:0;height:auto;z-index:35;background:var(--card);transform:translateX(-102%);transition:transform .2s;width:min(86vw,320px);box-shadow:4px 0 24px rgba(0,0,0,.3)}
+ nav#nav.open{transform:none}#q{width:36vw}.grid2{grid-template-columns:1fr}.top a.brand{font-size:.85rem}
+}
+@media print{.top,nav#nav,#res{display:none}.view[hidden]{display:block}}
+</style></head><body>
+<header class="top"><button class="tb only-m" id="menu" aria-label="Mở mục lục"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mục lục</button>
+<a class="brand" href="#home">Sổ tay can thiệp tim bẩm sinh</a>
+<button class="tb" id="fm" aria-label="Chữ nhỏ lại">A−</button><button class="tb" id="f0" aria-label="Cỡ chữ chuẩn">A</button><button class="tb" id="fp" aria-label="Chữ to lên">A+</button>
+<input id="q" type="search" placeholder="Tìm (không dấu)" aria-label="Tìm kiếm" autocomplete="off"></header>
+<div id="res" hidden></div>
+<div class="layout"><nav id="nav"><a class="nh" href="#home">Trang chủ</a><div class="ng sA"><a class="gt" href="#A"><i></i>A. Nền tảng chung</a><a class="gi" href="#A1">A1. Đo huyết động và tính shunt</a><a class="gi" href="#A2">A2. Tăng áp phổi và quyết định đóng lỗ</a><a class="gi" href="#p3">A2. Test phản ứng mạch phổi, test bóng</a><a class="gi" href="#A3">A3. Hình ảnh trước thủ thuật</a><a class="gi" href="#p5">A3. Hình ảnh trong thủ thuật</a><a class="gi" href="#A4">A4. Chuẩn bị bệnh nhân</a><a class="gi" href="#p7">A4. Thuốc sau đóng lỗ</a><a class="gi" href="#A5">A5. Bộ vật tư cơ bản</a></div><div class="ng sB"><a class="gt" href="#B"><i></i>B. Thông liên nhĩ (ASD)</a><a class="gi" href="#B">B1. Phân loại và sinh lý bệnh</a><a class="gi" href="#p10">B2. Chỉ định đóng ASD (người lớn)</a><a class="gi" href="#p11">B3. Đánh giá trước can thiệp</a><a class="gi" href="#p12">B4. Hình thái phù hợp đóng bằng dụng cụ</a><a class="gi" href="#p13">B5. Đo cỡ lỗ và chọn dụng cụ</a><a class="gi" href="#p14">B6. Kỹ thuật thả dụng cụ</a><a class="gi" href="#p15">B7. Biến chứng sau đóng ASD</a><a class="gi" href="#p16">B8. Sau thủ thuật và theo dõi</a></div><div class="ng sC"><a class="gt" href="#C"><i></i>C. Thông liên thất (VSD)</a><a class="gi" href="#C">C1. Phân loại và diễn tiến</a><a class="gi" href="#p18">C2. Chỉ định đóng VSD (người lớn)</a><a class="gi" href="#p19">C3. Đánh giá trước can thiệp</a><a class="gi" href="#p20">C4. Đóng qua da hay phẫu thuật</a><a class="gi" href="#p21">C5. Kỹ thuật đóng VSD</a><a class="gi" href="#p22">C6. Biến chứng và theo dõi</a></div><div class="ng sD"><a class="gt" href="#D"><i></i>D. Còn ống động mạch (PDA)</a><a class="gi" href="#D">D1. Bệnh cảnh ở người lớn</a><a class="gi" href="#p24">D2. Chỉ định đóng ống động mạch (người lớn)</a><a class="gi" href="#p25">D3. Đánh giá trước can thiệp</a><a class="gi" href="#p26">D4. Kỹ thuật và trẻ sinh non</a><a class="gi" href="#p27">D5. Theo dõi sau đóng</a></div><div class="ng sE"><a class="gt" href="#E"><i></i>E. Lỗ bầu dục (PFO)</a><a class="gi" href="#E">E1. Đột quỵ liên quan PFO: chọn bệnh nhân</a><a class="gi" href="#p29">E2. Lợi ích, nguy cơ và chỉ định ngoài đột quỵ</a><a class="gi" href="#p30">E3. Đánh giá và kỹ thuật đóng PFO</a></div><div class="ng sF"><a class="gt" href="#F"><i></i>F. Nong van động mạch phổi</a><a class="gi" href="#F">F1. Hẹp đường ra thất phải: phân loại và mức độ</a><a class="gi" href="#p32">F2. Chỉ định can thiệp</a><a class="gi" href="#p33">F3. Kỹ thuật, kết quả và theo dõi</a></div><div class="ng sG"><a class="gt" href="#G"><i></i>G. Hẹp eo động mạch chủ</a><a class="gi" href="#G">G1. Bệnh cảnh và tổn thương kèm</a><a class="gi" href="#p35">G2. Đánh giá mức độ hẹp</a><a class="gi" href="#p36">G3. Chỉ định can thiệp</a><a class="gi" href="#p37">G4. Stent hay phẫu thuật</a><a class="gi" href="#p38">G5. Kỹ thuật đặt stent và theo dõi</a></div><div class="ng sH"><a class="gt" href="#H"><i></i>H. Xử trí biến chứng chung</a><a class="gi" href="#H">H1. Bảng nhanh: biến chứng theo thủ thuật</a><a class="gi" href="#p40">H2. Trôi dụng cụ</a><a class="gi" href="#p41">H3. Tràn dịch màng tim, rối loạn nhịp, mạch máu</a></div><div class="ng s"><a class="gt" href="#TT"><i></i>Thẻ tra cứu nhanh</a><a class="gi" href="#TT">Thẻ 1. Ngưỡng quyết định</a><a class="gi" href="#p43">Thẻ 2. Theo dõi sau can thiệp</a></div><div class="ng s"><a class="gt" href="#VT"><i></i>Viết tắt</a></div><div class="ng s"><a class="gt" href="#TL"><i></i>Tài liệu tham khảo</a><a class="gi" href="#TL">Tài liệu tham khảo</a><a class="gi" href="#p46">Tài liệu tham khảo (tiếp)</a></div></nav><main><section class="view" id="v-home">
+<div class="cover"><span class="chip"><img src="logo.png" alt="Bệnh viện Đa khoa Hồng Hưng"></span>
+<div class="org">Khoa Tim mạch Can thiệp</div><div class="t1">SỔ TAY LÂM SÀNG</div>
+<h1 class="t2">Can thiệp qua da<br>bệnh tim bẩm sinh</h1>
+<p class="t3">Đóng ASD, VSD, PDA · PFO · nong van động mạch phổi · hẹp eo động mạch chủ</p>
+<span class="badge">Cập nhật ESC 2020 · ACC/AHA 2025</span><svg viewBox="0 0 148 30" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#e5484d" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" points="0,18 40,18 46,18 49,14 52,18 60,18 63,22 66,2 69,27 72,18 80,18 85,13 92,18 104,18 108,16 112,18 148,18"/></svg>
+<p class="bot">Bản chung · 12/2026. Dùng tra cứu nội bộ; đối chiếu hướng dẫn của bệnh viện trước khi áp dụng.</p></div>
+<div class="grid"><a class="card sA" href="#A"><b>A</b><span>Nền tảng chung</span></a><a class="card sB" href="#B"><b>B</b><span>Thông liên nhĩ (ASD)</span></a><a class="card sC" href="#C"><b>C</b><span>Thông liên thất (VSD)</span></a><a class="card sD" href="#D"><b>D</b><span>Còn ống động mạch (PDA)</span></a><a class="card sE" href="#E"><b>E</b><span>Lỗ bầu dục (PFO)</span></a><a class="card sF" href="#F"><b>F</b><span>Nong van động mạch phổi</span></a><a class="card sG" href="#G"><b>G</b><span>Hẹp eo động mạch chủ</span></a><a class="card sH" href="#H"><b>H</b><span>Xử trí biến chứng chung</span></a></div><div class="grid g3"><a class="card sx" href="#TT"><b>›</b><span>Thẻ tra cứu nhanh</span></a><a class="card sx" href="#VT"><b>›</b><span>Viết tắt</span></a><a class="card sx" href="#TL"><b>›</b><span>Tài liệu tham khảo</span></a></div>
+<a class="pdf" href="https://drive.google.com/drive/folders/1TM3OEo4cjuF3pWiiamhMFEZE5xcCrBHe" target="_blank" rel="noopener">Tải bản PDF (A5, 49 trang)</a>
+<article class="pg">
+<h1>Cách sử dụng sổ tay</h1>
+<p>Sổ tay tóm tắt chỉ định, đánh giá, chọn dụng cụ, kỹ thuật và xử trí biến chứng trong can thiệp qua da bệnh tim bẩm sinh. Mỗi chủ đề gói trong một hoặc hai trang để tra nhanh trong phòng thông tim.</p>
+<h3>Mã màu theo phần</h3>
+<table class="t">
+<tr><td><span class="dot" style="background:var(--A)"></span>A</td><td>Nền tảng chung</td><td><span class="dot" style="background:var(--E)"></span>E</td><td>Lỗ bầu dục (PFO)</td></tr>
+<tr><td><span class="dot" style="background:var(--B)"></span>B</td><td>Thông liên nhĩ (ASD)</td><td><span class="dot" style="background:var(--F)"></span>F</td><td>Nong van ĐMP</td></tr>
+<tr><td><span class="dot" style="background:var(--C)"></span>C</td><td>Thông liên thất (VSD)</td><td><span class="dot" style="background:var(--G)"></span>G</td><td>Hẹp eo ĐMC</td></tr>
+<tr><td><span class="dot" style="background:var(--D)"></span>D</td><td>Còn ống động mạch (PDA)</td><td><span class="dot" style="background:var(--H)"></span>H</td><td>Biến chứng chung</td></tr>
+</table>
+<h3>Nhãn mức chứng cứ</h3>
+<p><span class="cls e">ESC 2020 · IIa C</span> <span class="cls a">ACC/AHA 2025 · 2a B-R</span> khuyến cáo trích nguyên văn từ guideline, kèm Class và mức chứng cứ. Hai guideline dùng thang LOE khác nhau nên ghi riêng.</p>
+<p><span class="th">thực hành</span> thực hành phổ biến hoặc ý kiến chuyên gia, không phải khuyến cáo chính thức.</p>
+<div class="box warn"><span class="lab">⚠ Cảnh báo</span>Chống chỉ định, liều tối đa, dấu hiệu phải dừng thủ thuật.</div>
+<div class="box key"><span class="lab">Điểm chính</span>Ngưỡng, công thức cần nhớ.</div>
+<h3>Liều thuốc</h3>
+<p>Ghi riêng <b>người lớn</b> và <b>trẻ em (mg/kg)</b>, kèm đường dùng và thời gian. ESC 2020 và ACC/AHA 2025 chỉ dành cho người lớn; khuyến cáo trẻ em lấy từ nguồn nhi khoa, ghi rõ ở từng chỗ.</p>
+</article></section><section class="view sA" id="v-A" hidden><div class="vh">Nền tảng chung</div><article class="pg" id="a-A1">
+<h1 id="A1">A1. Đo huyết động và tính shunt</h1>
+<p class="sub">Thông tim chẩn đoán khi siêu âm gợi ý tăng áp lực ĐMP</p>
+<h3>Khi nào phải thông tim</h3>
+<ul>
+<li>Shunt có dấu hiệu tăng áp phổi trên Doppler: thông tim, gồm cả test phản ứng mạch phổi, vẫn cần thiết để quyết định đóng. <span class="cls e">ESC 2020</span></li>
+<li>ASD có dấu hiệu tăng áp lực ĐMP không xâm lấn: <b>bắt buộc</b> đo PVR xâm lấn. <span class="cls e">ESC 2020 · I C</span></li>
+<li>ASD, VSD, PDA chưa đóng: đánh giá PAH để quyết định điều trị và đóng lỗ. <span class="cls a">ACC/AHA 2025 · 1 C-EO / 1 B-NR</span></li>
+</ul>
+<h3>Lấy mẫu bão hòa oxy</h3>
+<ul>
+<li>Lấy nhanh, cùng FiO₂, bệnh nhân ổn định; ghi FiO₂ và tình trạng an thần/thở máy. <span class="th">thực hành</span></li>
+<li>SvO₂ trộn khi có shunt nhĩ: tính từ TM chủ trên và dưới (Flamm). <span class="th">thực hành</span></li>
+<li>Không lấy được máu TM phổi: dùng SaO₂ hệ thống nếu không có shunt phải-trái. <span class="th">thực hành</span></li>
+</ul>
+<h3>Công thức</h3>
+<div class="formula">Qp/Qs = (SaO₂ − SvO₂) / (SpvO₂ − SpaO₂)</div>
+<div class="formula">SvO₂ (Flamm) = (3 × SVC + 1 × IVC) / 4</div>
+<div class="formula">PVR (WU) = (mPAP − PAWP) / Qp &nbsp;·&nbsp; PVRi = PVR × BSA</div>
+<div class="box warn"><span class="lab">⚠ Lưu ý</span>PVR cần Qp tính theo nguyên lý Fick; đo VO₂ thực cho cung lượng chính xác nhất <span class="cls e">ESC 2020</span>. VO₂ giả định có thể sai lệch nhiều, ghi rõ cách lấy VO₂ trong biên bản.</div>
+<p class="src">Nguồn: ESC 2020 mục 3.3.5, bảng ASD [1]; ACC/AHA 2025 [2].</p></article><article class="pg" id="a-A2">
+<h1 id="A2">A2. Tăng áp phổi và quyết định đóng lỗ</h1>
+<p class="sub">Hai guideline dùng ngưỡng PVR khác nhau: đặt cạnh nhau, không trộn</p>
+<div class="box key"><span class="lab">Định nghĩa · ACC/AHA 2025</span>PAH tiền mao mạch: mPAP &gt;20 mmHg, PVR &gt;2 WU, PCWP ≤15 mmHg. "Bệnh thất trái đáng kể": áp lực nhĩ trái tăng mạn ≥15 mmHg.</div>
+<div class="tw"><table class="t">
+<tr><th>Mức PVR</th><th>ESC 2020</th><th>ACC/AHA 2025</th></tr>
+<tr><td>Không PAH</td><td>&lt;3 WU → đóng (I)</td><td>≤2 WU → đóng (1)</td></tr>
+<tr><td>Vùng xám</td><td>3–5 WU, Qp:Qs &gt;1,5 → nên đóng (IIa)</td><td>&gt;2 đến &lt;5 WU, Qp:Qs ≥1,5 → hợp lý đóng (2a)</td></tr>
+<tr><td>Cao</td><td>≥5 WU: điều trị PAH; đóng khi PVR về &lt;5 WU (IIb; ASD đóng có lỗ)</td><td>5–8 WU: đóng nếu PVR về &lt;5 WU sau điều trị PAH (ASD 2a; VSD, PDA 2b)</td></tr>
+<tr><td>Rất cao</td><td>Eisenmenger, PVR ≥5 WU dù điều trị, giảm bão hòa khi gắng sức → không đóng (III)</td><td>Eisenmenger; VSD, PDA có PVR &gt;10 WU → không đóng (3: Harm)</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Không đóng</span>Hội chứng Eisenmenger hoặc giảm bão hòa khi gắng sức (ESC 2020 gợi ý SaO₂ &lt;90%, theo kinh nghiệm lâm sàng vì chưa có ngưỡng chính xác).</div>
+<p class="small muted">Class/LOE chi tiết cho từng bệnh: xem phần B (ASD), C (VSD), D (PDA).</p>
+<p class="src">Nguồn: ESC 2020 [1]; ACC/AHA 2025 [2].</p></article><article class="pg" id="a-p3">
+<h1 id="p3">A2. Test phản ứng mạch phổi, test bóng</h1>
+<h3>Test phản ứng mạch phổi</h3>
+<ul>
+<li>Shunt có dấu hiệu tăng áp phổi: thông tim kèm test phản ứng mạch phổi vẫn cần để quyết định đóng; NO hít là thuốc dùng nhiều nhất. <span class="cls e">ESC 2020</span></li>
+<li>ASD có PVR ≥5 WU: <b>không</b> dùng test phản ứng để quyết định đóng. Điều trị PAH, đánh giá lại huyết động, chỉ cân nhắc đóng có lỗ khi PVR &lt;5 WU. <span class="cls e">ESC 2020</span></li>
+<li>VSD: vai trò của test phản ứng cấp khi thông tim còn tranh cãi. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<h3>Test bóng tắc lỗ</h3>
+<ul>
+<li>ASD + bệnh thất trái: test bóng; cân nhắc đóng, đóng có lỗ hoặc không đóng. <span class="cls e">ESC 2020 · I C</span></li>
+<li>ASD: test bóng trước đóng có thể hợp lý để đánh giá thay đổi huyết động. <span class="cls a">ACC/AHA 2025 · 2b C-LD</span></li>
+<li>PDA + PAH: test bóng tắc ống giúp tính PVR chính xác và chọn BN đóng được. <span class="cls a">ACC/AHA 2025 · 2a C-LD</span></li>
+</ul>
+<h3>Điều trị PAH trước đóng</h3>
+<ul>
+<li>VSD có PVR 5–8 WU: có thể điều trị PAH ít nhất 3 tháng, thông tim lại; đóng nếu PVR &lt;5 WU, chỉ tại trung tâm chuyên sâu. <span class="cls a">ACC/AHA 2025</span></li>
+<li>ASD, VSD, PDA có PAH: phối hợp chuyên gia tăng áp phổi. <span class="cls a">ACC/AHA 2025 · 1</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Tiêu chuẩn "đáp ứng" khi test NO trong shunt: hai guideline không nêu ngưỡng thống nhất; sẽ tra y văn.</div>
+<p class="src">Nguồn: ESC 2020 mục 3.3.5, 4.1 [1]; ACC/AHA 2025 ASD, VSD, PDA [2].</p></article><article class="pg" id="a-A3">
+<h1 id="A3">A3. Hình ảnh trước thủ thuật</h1>
+<div class="tw"><table class="t">
+<tr><th>Phương tiện</th><th>Dùng để</th></tr>
+<tr><td>TTE</td><td>Phát hiện, theo dõi; hạn chế khi đánh giá toàn bộ vách liên nhĩ và TM phổi ở người lớn</td></tr>
+<tr><td>TEE</td><td>Kích thước, hình thái, gờ ASD; một số TM phổi đổ lạc chỗ (nhất là sinus venosus)</td></tr>
+<tr><td>CMR</td><td>TM phổi đổ lạc chỗ ở xa; định lượng shunt, thể tích thất phải; không tia xạ</td></tr>
+<tr><td>CT tim</td><td>Giải phẫu TM phổi, ĐMC (hẹp eo), BN có stent cũ</td></tr>
+</table></div>
+<ul>
+<li>ASD chưa đóng: CMR, TEE hoặc CT để xác định kích thước, hình thái, gờ và TM phổi. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>VSD quanh màng trước sửa: loại trừ tắc nghẽn đường ra thất phải, DCRV. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>Hẹp eo ĐMC chưa sửa: hình ảnh cắt lớp đánh giá mức độ và giải phẫu ĐMC ngực. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>Trước phẫu thuật: hình ảnh mạch vành ở nam &gt;40 tuổi, nữ mãn kinh hoặc có yếu tố nguy cơ. <span class="cls e">ESC 2020</span></li>
+</ul>
+<p class="src">Nguồn: ESC 2020 mục 3.3 [1]; ACC/AHA 2025 [2].</p></article><article class="pg" id="a-p5">
+<h1 id="p5">A3. Hình ảnh trong thủ thuật</h1>
+<div class="tw"><table class="t">
+<tr><th></th><th>TEE</th><th>ICE</th></tr>
+<tr><td>Gây mê</td><td>Thường cần gây mê/an thần sâu</td><td>Thường chỉ cần an thần nhẹ</td></tr>
+<tr><td>Người làm</td><td>Thêm bác sĩ siêu âm</td><td>Bác sĩ can thiệp tự làm</td></tr>
+<tr><td>Đường vào</td><td>Thực quản</td><td>Thêm một đường TM đùi</td></tr>
+<tr><td>3D</td><td>Có (en face)</td><td>Tùy hệ thống</td></tr>
+</table></div>
+<p class="small muted">Bảng trên là thực hành phổ biến. <span class="th">thực hành</span></p>
+<h3>Mặt cắt TEE cho ASD</h3>
+<ul>
+<li>Trục ngắn ~30–60°: gờ ĐMC, gờ sau. <span class="th">thực hành</span></li>
+<li>Bicaval ~90–110°: gờ SVC, gờ IVC. <span class="th">thực hành</span></li>
+<li>4 buồng ~0°: gờ van nhĩ thất, gờ sau. <span class="th">thực hành</span></li>
+</ul>
+<p>Đo gờ và ca thiếu gờ: xem phần B.</p>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Nguồn cho góc đầu dò và bảng TEE/ICE (hướng dẫn siêu âm can thiệp của ASE).</div>
+<p class="src">Thực hành phổ biến; nguồn đang tra.</p></article><article class="pg" id="a-A4">
+<h1 id="A4">A4. Chuẩn bị bệnh nhân</h1>
+<h3>Kiểm trước thủ thuật</h3>
+<ul>
+<li>Hình ảnh đủ để chọn dụng cụ (A3); kết quả thông tim nếu có tăng áp phổi (A1–A2).</li>
+<li>ECG nền: block nhĩ thất trước đóng VSD quanh màng; rung/cuồng nhĩ ở ASD lớn tuổi.</li>
+<li>Tiền sử dị ứng nickel, chống chỉ định kháng tiểu cầu.</li>
+<li>Đường vào: TM đùi (ASD, PFO, VSD qua vòng nhĩ-thất), ĐM đùi (VSD, PDA, hẹp eo); siêu âm mạch khi chọc.</li>
+<li>Phẫu thuật tim sẵn sàng hỗ trợ (lấy dụng cụ trôi, thủng tim).</li>
+</ul>
+<p class="small muted">Danh sách kiểm là thực hành phổ biến. <span class="th">thực hành</span></p>
+<h3>Gây mê/an thần</h3>
+<ul><li>Theo phương tiện hình ảnh (TEE thường cần gây mê; ICE/TTE an thần nhẹ) và tuổi bệnh nhân. <span class="th">thực hành</span></li></ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Heparin trong thủ thuật (liều người lớn, trẻ em UI/kg, đích ACT) và kháng sinh dự phòng quanh thủ thuật: chưa điền số.</div>
+<p class="src">Thực hành phổ biến; liều đang tra nguồn.</p></article><article class="pg" id="a-p7">
+<h1 id="p7">A4. Thuốc sau đóng lỗ</h1>
+<h3>Kháng tiểu cầu sau đóng ASD</h3>
+<div class="tw"><table class="t">
+<tr><th>Thuốc</th><th>Người lớn</th><th>Trẻ em</th><th>Thời gian</th></tr>
+<tr><td>Aspirin</td><td>Tối thiểu 75 mg uống 1 lần/ngày</td><td><i>chờ nguồn</i></td><td>Ít nhất 6 tháng</td></tr>
+</table></div>
+<p class="small">Nguồn: ESC 2020 mục 4.1.4 (người lớn). <span class="cls e">ESC 2020</span></p>
+<h3>Dự phòng viêm nội tâm mạc</h3>
+<ul><li>Sau đóng ASD bằng dụng cụ: dự phòng viêm nội tâm mạc trong 6 tháng. <span class="cls e">ESC 2020</span></li></ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Phác đồ kháng sinh dự phòng cụ thể (ESC 2023 viêm nội tâm mạc); kháng tiểu cầu sau đóng VSD, PDA, PFO, sau stent hẹp eo; liều aspirin trẻ em.</div>
+<p class="src">Nguồn: ESC 2020 [1].</p></article><article class="pg" id="a-A5">
+<h1 id="A5">A5. Bộ vật tư cơ bản</h1>
+<div class="tw"><table class="t">
+<tr><th>Nhóm</th><th>Gồm</th></tr>
+<tr><td>Đường vào</td><td>Sheath TM và ĐM đùi các cỡ</td></tr>
+<tr><td>Ống thông</td><td>Multipurpose, pigtail, Judkins phải, ống thông đo áp lực có lỗ bên</td></tr>
+<tr><td>Dây dẫn</td><td>Dây ái nước, dây cứng (đặt sheath thả), dây trao đổi dài</td></tr>
+<tr><td>Đo kích thước</td><td>Bóng đo (sizing balloon)</td></tr>
+<tr><td>Thả dụng cụ</td><td>Sheath và cáp thả theo từng loại dụng cụ</td></tr>
+<tr><td>Cứu hộ</td><td>Snare các cỡ, bioptome, sheath lớn hơn để thu dụng cụ</td></tr>
+<tr><td>Hình ảnh</td><td>Đầu dò TEE hoặc catheter ICE</td></tr>
+</table></div>
+<p class="small muted">Danh sách tham khảo theo thực hành phổ biến. <span class="th">thực hành</span></p>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Danh sách dụng cụ đóng lỗ khoa đang dùng (ASD, VSD, PDA, PFO, stent hẹp eo) để làm bảng chọn cỡ ở phần B–G và phụ lục.</div>
+<p class="src">Thực hành phổ biến.</p></article></section><section class="view sB" id="v-B" hidden><div class="vh">Thông liên nhĩ (ASD)</div><article class="pg" id="a-B">
+<h1 id="B">B1. Phân loại và sinh lý bệnh</h1>
+<p class="sub">Phần này áp dụng cho ASD đơn thuần</p>
+<div class="tw"><table class="t">
+<tr><th>Thể</th><th>Tỷ lệ</th><th>Đặc điểm</th></tr>
+<tr><td>Secundum</td><td>80%</td><td>Vùng hố bầu dục; thể duy nhất thường đóng bằng dụng cụ</td></tr>
+<tr><td>Primum</td><td>15%</td><td>Gần crux; van nhĩ thất bất thường, hở van (AVSD bán phần)</td></tr>
+<tr><td>Sinus venosus trên</td><td>5%</td><td>Gần miệng SVC; kèm TM phổi phải đổ về SVC/nhĩ phải</td></tr>
+<tr><td>Sinus venosus dưới</td><td>&lt;1%</td><td>Gần miệng IVC</td></tr>
+<tr><td>Xoang vành không mái</td><td>&lt;1%</td><td>Mất một phần hoặc toàn bộ vách giữa xoang vành và nhĩ trái</td></tr>
+</table></div>
+<h3>Sinh lý bệnh</h3>
+<ul>
+<li>Shunt trái-phải do thất phải giãn nở tốt hơn thất trái; shunt thường có ý nghĩa khi lỗ ≥10 mm.</li>
+<li>Giảm độ giãn thất trái hoặc tăng áp nhĩ trái (THA, bệnh mạch vành, bệnh cơ tim, bệnh van) làm <b>tăng</b> shunt theo tuổi.</li>
+<li>Giảm độ giãn thất phải (hẹp phổi, PAH) hoặc bệnh van ba lá làm giảm shunt, có thể đảo shunt gây tím.</li>
+<li>Tổn thương phối hợp: TM phổi đổ lạc chỗ, SVC trái tồn tại, hẹp van ĐMP, sa van hai lá.</li>
+</ul>
+<h3>Diễn tiến</h3>
+<ul>
+<li>Thường không triệu chứng đến tuổi trưởng thành; đa số có triệu chứng sau 40 tuổi (giảm gắng sức, khó thở, hồi hộp).</li>
+<li>Bệnh mạch máu phổi nặng rất hiếm (&lt;5%). Rung/cuồng nhĩ tăng theo tuổi và áp lực ĐMP.</li>
+</ul>
+<p class="src">Nguồn: ESC 2020 mục 4.1.1–4.1.2 [1].</p></article><article class="pg" id="a-p10">
+<h1 id="p10">B2. Chỉ định đóng ASD (người lớn)</h1>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>ESC 2020</th><th>ACC/AHA 2025</th></tr>
+<tr><td>Quá tải thể tích thất phải, không PAH, không bệnh thất trái → đóng, bất kể triệu chứng</td><td>I B (PVR &lt;3 WU)</td><td>1 B-R (Qp:Qs ≥1,5, giãn thất phải, PVR ≤2 WU)</td></tr>
+<tr><td>Dụng cụ là lựa chọn đầu tay cho secundum phù hợp</td><td>I C</td><td>1 B-NR</td></tr>
+<tr><td>Nghi thuyên tắc nghịch thường (đã loại nguyên nhân khác), không PAH, không bệnh thất trái → đóng bất kể kích thước</td><td>IIa C</td><td>1 C-EO</td></tr>
+<tr><td>PVR vùng xám, Qp:Qs ≥1,5</td><td>IIa C (3–5 WU)</td><td>2a B-R (&gt;2 đến &lt;5 WU)</td></tr>
+<tr><td>PVR ≥5 WU, về &lt;5 WU sau điều trị PAH</td><td>IIb C (đóng có lỗ)</td><td>2a B-NR (PVR 5–8 WU)</td></tr>
+<tr><td>Đóng có lỗ khi có PAH</td><td>—</td><td>2b B-NR</td></tr>
+<tr><td>PVR 5–8 WU dù đang điều trị PAH → đóng có lỗ</td><td>—</td><td>2b B-NR (chưa rõ lợi ích)</td></tr>
+<tr><td>Sinus venosus trên: đóng qua da (stent phủ) khi khả thi</td><td>—</td><td>2b B-NR</td></tr>
+<tr><td>Người cao tuổi không đóng dụng cụ được: cân nhắc kỹ nguy cơ phẫu thuật</td><td>I C</td><td>—</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Không đóng</span>Eisenmenger <span class="cls e">ESC 2020 · III C</span> <span class="cls a">ACC/AHA 2025 · 3: Harm C-LD</span>; PVR ≥5 WU dù điều trị PAH hoặc giảm bão hòa khi gắng sức <span class="cls e">ESC 2020 · III C</span>.</div>
+<p class="src">Nguồn: ESC 2020 bảng khuyến cáo ASD, tr. 592 [1]; ACC/AHA 2025, tr. 861 [2].</p></article><article class="pg" id="a-p11">
+<h1 id="p11">B3. Đánh giá trước can thiệp</h1>
+<h3>Siêu âm qua thực quản (TEE) trước đóng secundum phải trả lời</h3>
+<ul class="chk">
+<li>Kích thước lỗ, hình thái phần vách còn lại</li>
+<li>Kích thước và chất lượng từng gờ</li>
+<li>Có lỗ khác không (nhiều lỗ, vách sàng)</li>
+<li>TM phổi đổ về đúng nhĩ trái</li>
+<li>Áp lực ĐMP, mức hở ba lá</li>
+</ul>
+<p class="small">Sinus venosus thường cần TEE để chẩn đoán; CMR/CT tốt hơn cho sinus venosus dưới. <span class="cls e">ESC 2020</span></p>
+<h3>Khi nào thông tim đo PVR</h3>
+<ul>
+<li>Áp lực ĐMP tâm thu ước tính <b>&gt;40 mmHg</b>, hoặc có dấu hiệu gián tiếp khi không ước tính được. <span class="cls e">ESC 2020</span></li>
+<li>BN có PAH: làm test gắng sức để loại trừ giảm bão hòa. <span class="cls e">ESC 2020</span></li>
+</ul>
+<h3>Dấu hiệu gợi ý PAH trên siêu âm tim</h3>
+<p>Giãn thất phải, vách liên thất dẹt, giãn nhĩ phải, vận tốc hở ba lá đỉnh <b>&gt;2,9 m/s</b>, thời gian tăng tốc đường ra thất phải <b>&lt;105 ms</b>, TAPSE <b>&lt;18 mm</b>. <span class="cls a">ACC/AHA 2025 · bảng 13</span></p>
+<div class="box note"><span class="lab">Chỉ số chính</span>Quá tải thể tích thất phải phản ánh ý nghĩa huyết động của ASD tốt hơn tỷ lệ shunt. <span class="cls e">ESC 2020</span></div>
+<div class="box key"><span class="lab">Bệnh thất trái</span>Test bóng có thể ước tính quá mức áp lực mao mạch phổi sau đóng và không cho thêm thông tin phân tầng so với LVEDP lúc nghỉ &lt;15 mmHg. <span class="cls a">ACC/AHA 2025</span></div>
+<p class="src">Nguồn: ESC 2020 mục 4.1.3 [1]; ACC/AHA 2025, bảng 13 và văn bản khuyến cáo 4 [2].</p></article><article class="pg" id="a-p12">
+<h1 id="p12">B4. Hình thái phù hợp đóng bằng dụng cụ</h1>
+<div class="box key"><span class="lab">Tiêu chuẩn · ESC 2020</span>Secundum có <b>đường kính căng bóng ≤38 mm</b> và <b>gờ ≥5 mm</b> ở mọi phía <b>trừ phía ĐMC</b>. Khoảng 80% BN secundum đạt tiêu chuẩn này.</div>
+<h3>Gờ động mạch chủ (trước-trên)</h3>
+<ul>
+<li>Không phải vách liên nhĩ thật mà là nếp thành nhĩ sát sau gốc ĐMC, vốn mỏng, ngắn. Lỗ lớn thường lan về phía trước-trên nên gờ này mất đầu tiên. <span class="th">thực hành</span></li>
+<li>Thiếu gờ ĐMC đơn thuần không phải chống chỉ định theo ESC 2020. Nhưng 89% ca erosion trong sổ đăng ký Amplatzer có thiếu gờ ĐMC. <span class="cls">Amin 2004</span></li>
+</ul>
+<h3>Gờ SVC và gờ TM phổi phải trên (RUPV)</h3>
+<ul>
+<li>Thứ tự từ trước ra sau: SVC → ĐMP phải bắt chéo → RUPV. Gờ SVC đo ở mặt cắt bicaval; gờ RUPV nằm sau gờ SVC. <span class="th">thực hành</span></li>
+<li>Thiếu gờ SVC: trước hết loại trừ <b>sinus venosus</b> (lỗ sát miệng SVC, không có gờ thật, RUPV đổ lạc chỗ). Doppler màu xác nhận RUPV đổ về nhĩ <b>trái</b>. <span class="th">thực hành</span></li>
+</ul>
+<div class="box warn"><span class="lab">⚠ Không phù hợp dụng cụ thông thường</span>Primum, xoang vành không mái, sinus venosus (trừ stent phủ ở trung tâm có kinh nghiệm, ACC/AHA 2025 2b), lỗ &gt;38 mm căng bóng.</div>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Tần suất thiếu gờ ĐMC trong ASD secundum và tần suất thiếu gờ SVC: chưa có số liệu kiểm chứng.</div>
+<p class="src">Nguồn: ESC 2020 mục 4.1.4 [1]; Amin 2004 [3]; thực hành phổ biến.</p></article><article class="pg" id="a-p13">
+<h1 id="p13">B5. Đo cỡ lỗ và chọn dụng cụ</h1>
+<h3>Đo cỡ</h3>
+<ul>
+<li>Đo đường kính trên TEE ở nhiều mặt cắt (0°, 45°, 90°) và 3D nếu có. <span class="th">thực hành</span></li>
+<li>Đo bằng bóng theo kỹ thuật <b>dừng dòng (stop-flow)</b> trên Doppler màu. <span class="th">thực hành</span></li>
+<li><b>Không căng bóng quá mức</b> khi đo. <span class="cls">Amin 2004</span></li>
+</ul>
+<div class="box warn"><span class="lab">⚠ Tránh dụng cụ quá cỡ</span>Trong các ca erosion, tỷ lệ cỡ dụng cụ / đường kính lỗ chưa căng lớn hơn rõ so với nhóm thử nghiệm FDA. <span class="cls">Amin 2004</span> Nguy cơ cao hơn khi thiếu gờ ĐMC hoặc gờ trên.</div>
+<h3>Chọn dụng cụ</h3>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Bảng chọn cỡ theo từng loại dụng cụ khoa đang dùng (cỡ so với đường kính stop-flow, cỡ sheath, cỡ đĩa): chờ danh sách dụng cụ và hướng dẫn nhà sản xuất.</div>
+<h3>Nhiều lỗ, vách sàng</h3>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Cách xử trí nhiều lỗ / vách sàng (một dụng cụ trung tâm hay nhiều dụng cụ): sẽ tra y văn.</div>
+<p class="src">Nguồn: Amin 2004 [3]; thực hành phổ biến.</p></article><article class="pg" id="a-p14">
+<h1 id="p14">B6. Kỹ thuật thả dụng cụ</h1>
+<h3>Các bước chung</h3>
+<div class="num"><span class="n">1</span><div>Đặt dây cứng vào TM phổi trên trái, đưa sheath thả qua lỗ vào nhĩ trái.</div></div>
+<div class="num"><span class="n">2</span><div>Mở đĩa trái giữa nhĩ trái, kéo về sát vách; mở phần eo và đĩa phải.</div></div>
+<div class="num"><span class="n">3</span><div>Kiểm tra trên TEE/ICE: hai đĩa ôm vách ở mọi mặt cắt, không kẹp van hai lá, không cản trở TM phổi, SVC, IVC, xoang vành.</div></div>
+<div class="num"><span class="n">4</span><div>Test kéo-đẩy (Minnesota wiggle): dụng cụ ổn định, không trượt.</div></div>
+<div class="num"><span class="n">5</span><div>Doppler màu: shunt tồn lưu; sau đó mới cắt dây.</div></div>
+<p class="small muted">Các bước trên là thực hành phổ biến. <span class="th">thực hành</span></p>
+<h3>Thiếu một phần gờ SVC</h3>
+<ul>
+<li>Mở đĩa trái đủ rồi kéo nhẹ về vách để phần trên của đĩa ôm vách, tránh đĩa nghiêng; quan sát trên mặt cắt bicaval. <span class="th">thực hành</span></li>
+<li>Trước khi cắt dây: Doppler SVC và RUPV tìm cản trở, đĩa có chạm gốc ĐMC/mái nhĩ không. <span class="th">thực hành</span></li>
+</ul>
+<div class="box warn"><span class="lab">⚠ Thu hồi, đổi cỡ hoặc loại</span>Đĩa nghiêng hoặc sa qua lỗ; cản trở SVC, RUPV; shunt tồn lưu đáng kể; đĩa tì lên mái nhĩ/gốc ĐMC khi thiếu gờ ĐMC. Thất bại lặp lại: cân nhắc phẫu thuật.</div>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Ngưỡng vận tốc Doppler coi là cản trở SVC/RUPV: chưa có nguồn.</div>
+<p class="src">Thực hành phổ biến; nguồn đang tra.</p></article><article class="pg" id="a-p15">
+<h1 id="p15">B7. Biến chứng sau đóng ASD</h1>
+<div class="tw"><table class="t">
+<tr><th>Biến chứng</th><th>Tần suất</th><th>Nguồn</th></tr>
+<tr><td>Biến chứng nặng nói chung</td><td>≤1%</td><td>ESC 2020</td></tr>
+<tr><td>Trôi dụng cụ</td><td>0,7% (80% trong 24 giờ đầu)</td><td>Pilati 2026, 13.155 ca</td></tr>
+<tr><td>Erosion</td><td>0,13% (trẻ em 0,19%, người lớn 0,09%)</td><td>Pilati 2026</td></tr>
+<tr><td>Erosion (Amplatzer)</td><td>0,1% tại Mỹ; ước tính 0,1–0,3%; 1–3/1000</td><td>Amin 2004; Crawford 2012; Thomson 2015</td></tr>
+<tr><td>Loạn nhịp nhĩ sớm</td><td>Thường thoáng qua</td><td>ESC 2020</td></tr>
+</table></div>
+<h3>Erosion</h3>
+<ul>
+<li>Mọi ca trong sổ đăng ký Amplatzer xảy ra ở vòm nhĩ, gần gốc ĐMC; phần lớn xảy ra sớm, hiếm sau 1 năm. <span class="cls">Amin 2004</span> <span class="cls">Thomson 2015</span></li>
+<li>Yếu tố nguy cơ thường được nêu: thiếu gờ ĐMC/gờ trên, dụng cụ quá cỡ; chưa có bằng chứng thống nhất về yếu tố nguy cơ độc lập. <span class="cls">Crawford 2012</span></li>
+</ul>
+<div class="box warn"><span class="lab">⚠ Theo dõi</span>Tràn dịch màng tim lượng ít sau 24 giờ: theo dõi sát hơn. <span class="cls">Amin 2004</span> Dặn BN quay lại ngay khi đau ngực, khó thở, ngất. Erosion có tỷ lệ tử vong đáng kể.</div>
+<p class="small">Xử trí trôi dụng cụ, tràn dịch/ép tim: xem phần H.</p>
+<p class="src">Nguồn: ESC 2020 [1]; Amin 2004 [3]; Crawford 2012 [4]; Thomson 2015 [5]; Pilati 2026 [6].</p></article><article class="pg" id="a-p16">
+<h1 id="p16">B8. Sau thủ thuật và theo dõi</h1>
+<h3>Thuốc</h3>
+<ul>
+<li>Kháng tiểu cầu ít nhất 6 tháng: aspirin tối thiểu 75 mg uống 1 lần/ngày (người lớn). <span class="cls e">ESC 2020</span></li>
+<li>Dự phòng viêm nội tâm mạc 6 tháng sau đóng bằng dụng cụ. <span class="cls e">ESC 2020</span></li>
+</ul>
+<h3>Lịch theo dõi</h3>
+<ul>
+<li>Sau đóng dụng cụ: theo dõi đều trong 2 năm đầu, sau đó mỗi 3–5 năm tùy kết quả. <span class="cls e">ESC 2020</span></li>
+<li>Mỗi lần khám: shunt tồn lưu, kích thước và chức năng thất phải, hở ba lá, áp lực ĐMP (siêu âm); loạn nhịp (hỏi bệnh, ECG, Holter khi cần). <span class="cls e">ESC 2020</span></li>
+</ul>
+<div class="tw"><table class="t">
+<tr><th>ACC/AHA 2025 (tháng)</th><th>Giai đoạn A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>Khám chuyên khoa ACHD</td><td>36–60</td><td>12–24</td><td>6–12</td><td>3–6</td></tr>
+<tr><td>ECG</td><td>36–60</td><td>12–24</td><td>12</td><td>12</td></tr>
+<tr><td>Siêu âm tim qua thành ngực</td><td>36–60</td><td>12–24</td><td>12</td><td>12</td></tr>
+</table></div>
+<p class="small muted">Giai đoạn A–D theo phân loại sinh lý ACHD của ACC/AHA 2025 (mục 2.2).</p>
+<div class="box note"><span class="lab">Lưu ý</span>Đóng ASD sau 40 tuổi: rối loạn nhịp nhĩ gặp tới 40–60%. Dụng cụ có thể cản trở đường vào nhĩ trái khi cần can thiệp điện sinh lý sau này. <span class="cls e">ESC 2020</span></div>
+<p class="src">Nguồn: ESC 2020 mục 4.1.4, 4.1.6–4.1.7 [1]; ACC/AHA 2025 bảng 12 [2].</p></article></section><section class="view sC" id="v-C" hidden><div class="vh">Thông liên thất (VSD)</div><article class="pg" id="a-C">
+<h1 id="C">C1. Phân loại và diễn tiến</h1>
+<div class="tw"><table class="t">
+<tr><th>Thể</th><th>Tỷ lệ</th><th>Đặc điểm liên quan can thiệp</th></tr>
+<tr><td>Quanh màng</td><td>80%</td><td>Sát van ba lá và van ĐMC; hay có "phình vách màng" (mô lá vách van ba lá) làm lỗ nhỏ lại hoặc tự đóng</td></tr>
+<tr><td>Cơ (bè)</td><td>15–20%</td><td>Bao quanh hoàn toàn bởi cơ; hay nhiều lỗ; hay tự đóng</td></tr>
+<tr><td>Phễu / dưới van ĐM</td><td>5%</td><td>Dưới van bán nguyệt; sa lá vành phải → hở chủ tiến triển, phình xoang Valsalva</td></tr>
+<tr><td>Buồng nhận (kiểu AVSD)</td><td>—</td><td>Ngay dưới van nhĩ thất; hay gặp ở hội chứng Down</td></tr>
+</table></div>
+<h3>Vấn đề xuất hiện theo tuổi</h3>
+<ul>
+<li>Thất phải hai buồng (DCRV), chủ yếu ở VSD quanh màng.</li>
+<li>Sa lá van ĐMC, hở chủ tiến triển (VSD phễu, ít hơn ở quanh màng).</li>
+<li>Block nhĩ thất hoàn toàn (hiếm hiện nay, chủ yếu sau phẫu thuật thời trước), rối loạn chức năng thất trái muộn, viêm nội tâm mạc.</li>
+</ul>
+<div class="box note"><span class="lab">Thực tế ở người lớn</span>BN cần đóng VSD khi trưởng thành ít gặp: phần lớn hoặc là lỗ nhỏ shunt không đáng kể, hoặc đã có tăng áp phổi. <span class="cls e">ESC 2020</span></div>
+<p class="src">Nguồn: ESC 2020 mục 4.2.1–4.2.2, 4.2.4 [1].</p></article><article class="pg" id="a-p18">
+<h1 id="p18">C2. Chỉ định đóng VSD (người lớn)</h1>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>ESC 2020</th><th>ACC/AHA 2025</th></tr>
+<tr><td>Quá tải thể tích thất trái, không PAH → đóng, bất kể triệu chứng</td><td>I C (PVR &lt;3 WU)</td><td>1 B-NR (Qp:Qs ≥1,5, thất trái giãn đáng kể/tiến triển, PVR ≤2 WU)</td></tr>
+<tr><td>PVR vùng xám, còn shunt đáng kể</td><td>IIa C (3–5 WU, Qp:Qs &gt;1,5)</td><td>2a C-LD (&gt;2 đến &lt;5 WU, Qp:Qs ≥1,5)</td></tr>
+<tr><td>PVR cao, còn shunt đáng kể</td><td>IIb C (≥5 WU, trung tâm chuyên sâu)</td><td>2b C-LD (5–8 WU, không giảm oxy máu, PVR về &lt;5 WU khi điều trị PAH)</td></tr>
+<tr><td>Sa lá van ĐMC gây hở chủ tiến triển</td><td>IIa C (phẫu thuật)</td><td>2a C-LD (VSD phễu/quanh màng, hở chủ ≥ vừa tiến triển)</td></tr>
+<tr><td>Viêm nội tâm mạc</td><td>IIa C (tái phát nhiều lần, shunt không đáng kể)</td><td>2b C-LD (mới xảy ra)</td></tr>
+<tr><td>VSD quanh màng: loại trừ tắc nghẽn đường ra thất phải, DCRV trước khi sửa</td><td>—</td><td>1 B-NR</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Không đóng</span>
+<ul><li>Eisenmenger; PAH nặng (PVR ≥5 WU) giảm bão hòa khi gắng sức. <span class="cls e">ESC 2020 · III C</span></li>
+<li>Qp:Qs &lt;1,5 và không chỉ định khác. <span class="cls a">ACC/AHA 2025 · 3: No Benefit B-NR</span></li>
+<li>Eisenmenger. <span class="cls a">ACC/AHA 2025 · 3: Harm B-NR</span> Lỗ không hạn chế với PVR &gt;10 WU: phẫu thuật có tử vong rất cao.</li></ul></div>
+<p class="small">Dự phòng viêm nội tâm mạc <b>không</b> phải chỉ định đóng VSD ở BN chưa từng bị viêm nội tâm mạc. <span class="cls a">ACC/AHA 2025</span></p>
+<p class="src">Nguồn: ESC 2020 tr. 595 [1]; ACC/AHA 2025 tr. 866–869 [2].</p></article><article class="pg" id="a-p19">
+<h1 id="p19">C3. Đánh giá trước can thiệp</h1>
+<h3>Siêu âm tim phải trả lời</h3>
+<ul class="chk">
+<li>Vị trí, số lượng, kích thước lỗ</li>
+<li>Mức quá tải thể tích thất trái; áp lực ĐMP ước tính</li>
+<li>Sa lá vành phải hoặc lá không vành, hở chủ (nhất là VSD phễu và quanh màng cao)</li>
+<li>Loại trừ DCRV, phình xoang Valsalva</li>
+</ul>
+<p class="small"><span class="cls e">ESC 2020</span> CMR khi siêu âm chưa đủ, nhất là để đánh giá quá tải thất trái và định lượng shunt.</p>
+<h3>Thông tim</h3>
+<ul>
+<li>Áp lực ĐMP tâm thu ước tính &gt;40 mmHg hoặc có dấu hiệu gián tiếp → thông tim đo PVR. <span class="cls e">ESC 2020</span></li>
+<li>BN có PAH: test gắng sức để loại trừ giảm bão hòa. <span class="cls e">ESC 2020</span></li>
+<li>Vai trò của test phản ứng mạch phổi cấp còn tranh cãi. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<h3>Phân loại huyết động · ACC/AHA 2025</h3>
+<div class="tw"><table class="t">
+<tr><th>Loại</th><th>Đặc điểm</th></tr>
+<tr><td>Hạn chế áp lực và thể tích</td><td>Chênh áp thất trái–thất phải &gt;64 mmHg, shunt nhỏ</td></tr>
+<tr><td>Hạn chế áp lực, không hạn chế thể tích</td><td>Qp:Qs ≥1,5 nhưng &lt;2; có thể có PAH, giãn thất trái</td></tr>
+<tr><td>Lỗ lớn không hạn chế</td><td>Không có tắc nghẽn đường ra thất phải: thường đã thành Eisenmenger ở người lớn</td></tr>
+</table></div>
+<p class="src">Nguồn: ESC 2020 mục 4.2.3 [1]; ACC/AHA 2025 tr. 866–867 [2].</p></article><article class="pg" id="a-p20">
+<h1 id="p20">C4. Đóng qua da hay phẫu thuật</h1>
+<ul>
+<li>Phẫu thuật: tử vong 1–2%, kết quả lâu dài tốt. <span class="cls e">ESC 2020</span></li>
+<li>Đóng qua da là lựa chọn thay thế, nhất là: VSD tồn lưu sau mổ, VSD khó tiếp cận bằng phẫu thuật, VSD cơ ở giữa vách. <span class="cls e">ESC 2020</span></li>
+<li>VSD quanh màng: khả thi, nhưng nguy cơ block nhĩ thất hoàn toàn, kẹt mô van ba lá gây hở ba lá, hở chủ (ghi nhận ở trẻ em) ở người lớn còn chưa rõ. <span class="cls e">ESC 2020</span></li>
+<li>Đóng qua da ở nhóm BN chọn lọc: nguy cơ và tỷ lệ thành công tương đương phẫu thuật với đa số VSD cơ và một số VSD quanh màng nếu không có nguy cơ ảnh hưởng van ĐMC. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<h3>Số liệu đóng VSD quanh màng bằng dụng cụ</h3>
+<div class="tw"><table class="t">
+<tr><th>Kết cục</th><th>Santhanam 2018 · 54 NC, 6.762 BN</th></tr>
+<tr><td>Thả dụng cụ thành công</td><td>97,8%</td></tr>
+<tr><td>Shunt tồn lưu</td><td>15,9%</td></tr>
+<tr><td>Rối loạn nhịp</td><td>10,3%</td></tr>
+<tr><td>Tổn thương van</td><td>4,1%</td></tr>
+<tr><td>Block nhĩ thất hoàn toàn</td><td>1,1% (KTC 95% 0,5–1,9)</td></tr>
+</table></div>
+<p class="small">Trẻ em, so với phẫu thuật: thành công và block nhĩ thất hoàn toàn tương đương; ít shunt tồn lưu, ít truyền máu, nằm viện ngắn hơn. <span class="cls">El-Kadeem 2019</span></p>
+<p class="src">Nguồn: ESC 2020 [1]; ACC/AHA 2025 [2]; Santhanam 2018 [7]; El-Kadeem 2019 [8].</p></article><article class="pg" id="a-p21">
+<h1 id="p21">C5. Kỹ thuật đóng VSD</h1>
+<h3>Nguyên tắc chung</h3>
+<ul>
+<li>Chụp thất trái ở góc nghiêng thấy rõ vách liên thất để đo lỗ và đánh giá phình vách màng. <span class="th">thực hành</span></li>
+<li>Tạo vòng dây động-tĩnh mạch (AV loop) qua lỗ khi đưa sheath từ phía TM (thường dùng với VSD quanh màng và nhiều VSD cơ). <span class="th">thực hành</span></li>
+<li>Trước khi cắt dây: kiểm tra hở chủ mới, hở ba lá mới, shunt tồn lưu, nhịp tim. <span class="th">thực hành</span></li>
+</ul>
+<div class="box warn"><span class="lab">⚠ Dừng, thu hồi dụng cụ</span>Hở chủ mới hoặc tăng; block nhĩ thất mới trong lúc thả; kẹt bộ máy van ba lá.</div>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Chi tiết kỹ thuật theo từng thể (quanh màng, cơ, tồn lưu sau mổ), chọn đường xuôi/ngược dòng, quy tắc chọn cỡ theo từng dụng cụ: chờ danh sách dụng cụ của khoa và đồng thuận chuyên gia để trích nguồn.</div>
+<p class="src">Thực hành phổ biến; nguồn đang tra.</p></article><article class="pg" id="a-p22">
+<h1 id="p22">C6. Biến chứng và theo dõi</h1>
+<h3>Rối loạn dẫn truyền</h3>
+<ul>
+<li>BN xuất hiện block hai bó hoặc block ba bó thoáng qua sau đóng VSD có nguy cơ block nhĩ thất hoàn toàn về sau. <span class="cls e">ESC 2020</span></li>
+<li>Dụng cụ đa năng Konar-MFO (19 NC, 839 BN): block nhĩ thất hoàn toàn khi theo dõi 2,3%; trôi dụng cụ 4,1%; hở chủ mới 4,4%; hở ba lá mới 3,7%. <span class="cls">Kabadayı 2025</span></li>
+</ul>
+<h3>Lịch theo dõi · ESC 2020</h3>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>Tần suất</th></tr>
+<tr><td>Sau đóng bằng dụng cụ</td><td>Đều trong 2 năm đầu, sau đó mỗi 2–5 năm</td></tr>
+<tr><td>Sau phẫu thuật, không tồn lưu</td><td>Mỗi 5 năm</td></tr>
+<tr><td>VSD nhỏ (tự nhiên hoặc tồn lưu), thất trái và áp lực ĐMP bình thường</td><td>Mỗi 3–5 năm</td></tr>
+<tr><td>Tồn lưu hơn mức nhỏ, bệnh van, suy thất trái hoặc PAH</td><td>Hằng năm, tại trung tâm ACHD</td></tr>
+</table></div>
+<p>Mỗi lần khám: hở chủ, hở ba lá, shunt tồn lưu, chức năng thất trái, áp lực ĐMP, DCRV (siêu âm); ECG tìm rối loạn dẫn truyền. <span class="cls e">ESC 2020</span></p>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Phác đồ kháng tiểu cầu và dự phòng viêm nội tâm mạc sau đóng VSD bằng dụng cụ.</div>
+<p class="src">Nguồn: ESC 2020 mục 4.2.5 [1]; Kabadayı 2025 [9].</p></article></section><section class="view sD" id="v-D" hidden><div class="vh">Còn ống động mạch (PDA)</div><article class="pg" id="a-D">
+<h1 id="D">D1. Bệnh cảnh ở người lớn</h1>
+<p>Ống nối đoạn gần ĐMP trái với ĐMC xuống, ngay sau chỗ xuất phát ĐM dưới đòn trái. Ở người lớn thường là tổn thương đơn độc. <span class="cls e">ESC 2020</span></p>
+<div class="tw"><table class="t">
+<tr><th>Bệnh cảnh</th><th>Huyết động</th><th>Biểu hiện</th></tr>
+<tr><td>Ống nhỏ</td><td>Thất trái bình thường, áp lực ĐMP bình thường</td><td>Thường không triệu chứng</td></tr>
+<tr><td>Vừa, ưu thế quá tải thể tích</td><td>Nhĩ trái, thất trái giãn; chức năng bình thường hoặc giảm</td><td>Có thể suy tim trái</td></tr>
+<tr><td>Vừa, ưu thế PAH</td><td>Thất phải quá tải áp lực</td><td>Có thể suy tim phải</td></tr>
+<tr><td>Lớn</td><td>Eisenmenger</td><td>Tím chênh lệch: chi dưới tím, đôi khi cả tay trái</td></tr>
+</table></div>
+<p class="small">Phình ống động mạch là biến chứng rất hiếm. Âm thổi liên tục mất đi khi đã thành Eisenmenger. <span class="cls e">ESC 2020</span></p>
+<div class="box key"><span class="lab">Nhớ</span>Shunt đổ vào ĐMC <b>sau</b> chỗ xuất phát các ĐM cấp máu cho tay: luôn đo SpO₂ ở <b>cả hai tay và chân</b>. <span class="cls a">ACC/AHA 2025</span></div>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Phân loại hình thái chụp mạch của Krichenko (1989) [10]: các thể A–E (hình nón, cửa sổ, ống, phức tạp, dài) và ý nghĩa với chọn dụng cụ; đang đối chiếu toàn văn trước khi đưa bảng chi tiết.</div>
+<p class="src">Nguồn: ESC 2020 mục 4.4.1–4.4.3 [1]; ACC/AHA 2025 tr. 875–876 [2].</p></article><article class="pg" id="a-p24">
+<h1 id="p24">D2. Chỉ định đóng ống động mạch (người lớn)</h1>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>ESC 2020</th><th>ACC/AHA 2025</th></tr>
+<tr><td>Quá tải thể tích thất trái, không PAH → đóng, bất kể triệu chứng</td><td>I C (PVR &lt;3 WU nếu có dấu hiệu tăng áp)</td><td>1 C-LD (tim trái giãn, shunt trái–phải, PVR ≤2 WU)</td></tr>
+<tr><td>PVR vùng xám</td><td>IIa C (3–5 WU, Qp:Qs &gt;1,5)</td><td>2a C-LD (&gt;2 đến &lt;5 WU)</td></tr>
+<tr><td>PVR cao</td><td>IIb C (≥5 WU, Qp:Qs &gt;1,5, trung tâm chuyên sâu)</td><td>2b C-EO (5–8 WU, PVR về &lt;5 WU khi điều trị PAH)</td></tr>
+<tr><td>Phương pháp</td><td>I C: dụng cụ là lựa chọn hàng đầu khi phù hợp kỹ thuật</td><td>Qua da, nguy cơ thấp, ưu tiên hơn phẫu thuật</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Không đóng</span>
+<ul><li>Eisenmenger; giảm bão hòa chi dưới khi gắng sức (theo kinh nghiệm: SpO₂ &lt;90%). <span class="cls e">ESC 2020 · III C</span></li>
+<li>Không triệu chứng, nhĩ trái và thất trái không giãn, chưa từng viêm nội mạc ĐM. <span class="cls a">ACC/AHA 2025 · 3: No Benefit C-EO</span></li>
+<li>Eisenmenger hoặc PVR &gt;10 WU. <span class="cls a">ACC/AHA 2025 · 3: Harm C-LD</span></li></ul></div>
+<p class="small">Đã từng viêm nội mạc ĐM do ống động mạch: có thể cân nhắc đóng để giảm tái phát. PVR &gt;8 WU: đóng có thể làm được nhưng áp lực ĐMP giảm ít hơn. <span class="cls a">ACC/AHA 2025</span></p>
+<p class="src">Nguồn: ESC 2020 tr. 598 [1]; ACC/AHA 2025 tr. 875–877 [2].</p></article><article class="pg" id="a-p25">
+<h1 id="p25">D3. Đánh giá trước can thiệp</h1>
+<ul class="chk">
+<li>SpO₂ ở chân và cả hai tay <span class="cls a">ACC/AHA 2025</span></li>
+<li>Siêu âm: chẩn đoán, mức quá tải thất trái, áp lực ĐMP, kích thước ĐMP, thất phải</li>
+<li>CMR sớm: Qp:Qs, thể tích và chức năng thất trái, giải phẫu ống. Đóng trước khi thất trái giãn đáng kể có thể giảm rối loạn chức năng thất trái sau đóng. <span class="cls a">ACC/AHA 2025 · 1 C-EO</span></li>
+<li>CT khi không làm được CMR, nhất là cần rõ giải phẫu ống và quai ĐMC</li>
+<li>PAH: test gắng sức để loại trừ giảm bão hòa chi dưới <span class="cls e">ESC 2020</span></li>
+</ul>
+<h3>Thông tim</h3>
+<ul>
+<li>Chỉ định khi áp lực ĐMP tâm thu ước tính &gt;40 mmHg hoặc có dấu hiệu gián tiếp. Bắt buộc đo bão hòa ở <b>cả ĐMP phải và trái</b>. <span class="cls e">ESC 2020</span></li>
+<li>PAH theo ACC/AHA 2025: PVR ≥2 WU, mPAP ≥20 mmHg, PCWP ≤15 mmHg.</li>
+<li>Bão hòa ĐMP phụ thuộc chỗ ống đổ vào và vị trí catheter: nên đo lại sau khi tạm bít ống để tính PVR chính xác. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<div class="box key"><span class="lab">Test bít ống bằng bóng</span><span class="cls a">ACC/AHA 2025 · 2a C-LD</span> ở BN có PAH. Chưa có tiêu chuẩn thống nhất; các nghiên cứu hoãn đóng khi trong lúc bít: <b>xuất hiện triệu chứng</b>, <b>áp lực ĐMP tăng</b>, hoặc <b>áp lực ĐMC giảm</b>.</div>
+<p class="src">Nguồn: ESC 2020 mục 4.4.3 [1]; ACC/AHA 2025 tr. 875–876 [2].</p></article><article class="pg" id="a-p26">
+<h1 id="p26">D4. Kỹ thuật và trẻ sinh non</h1>
+<ul>
+<li>Đóng bằng dụng cụ là lựa chọn hàng đầu, kể cả khi có tổn thương khác cần mổ; thành công ở đại đa số người lớn, tỷ lệ biến chứng rất thấp. <span class="cls e">ESC 2020</span></li>
+<li>Ống vôi hóa ở người lớn gây khó cho phẫu thuật. Phẫu thuật dành cho ống quá lớn hoặc giải phẫu không phù hợp (phình ống). <span class="cls e">ESC 2020</span></li>
+<li>Chụp ĐMC xuống ở góc nghiêng thấy rõ ống (thường nghiêng trái 90° hoặc nghiêng phải) để đo đầu ĐMC, đầu ĐMP, chiều dài. <span class="th">thực hành</span></li>
+<li>Sau thả: chụp kiểm tra shunt tồn lưu, hẹp ĐMP trái, lồi dụng cụ vào ĐMC. <span class="th">thực hành</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Quy tắc chọn cỡ theo từng loại dụng cụ (dù, coil, dụng cụ mềm cho trẻ nhỏ): chờ danh sách dụng cụ của khoa và tờ hướng dẫn nhà sản xuất.</div>
+<h3>Trẻ sinh non, nhũ nhi ≤1,5 kg</h3>
+<div class="tw"><table class="t">
+<tr><th>Đóng qua catheter · Bischoff 2021 (tổng quan hệ thống)</th><th></th></tr>
+<tr><td>Thành công kỹ thuật</td><td>96%</td></tr>
+<tr><td>Biến cố bất lợi / biến cố nặng</td><td>27% / 8%</td></tr>
+<tr><td>Tử vong liên quan thủ thuật</td><td>2% (4/5 ca ở trẻ &lt;0,8 kg)</td></tr>
+</table></div>
+<p class="small">Điều trị nội sớm hoặc rất sớm ống động mạch có ý nghĩa huyết động hầu như không thay đổi tử vong; ibuprofen rất sớm có thể tăng tử vong ở trẻ cực non. <span class="cls">Cochrane 2025</span></p>
+<p class="src">Nguồn: ESC 2020 mục 4.4.4 [1]; Bischoff 2021 [11]; Mitra 2025 [12].</p></article><article class="pg" id="a-p27">
+<h1 id="p27">D5. Theo dõi sau đóng</h1>
+<p>Siêu âm mỗi lần: kích thước và chức năng thất trái, áp lực ĐMP, shunt tồn lưu, tổn thương đi kèm. <span class="cls e">ESC 2020</span></p>
+<div class="tw"><table class="t">
+<tr><th>ESC 2020</th><th>Lịch</th></tr>
+<tr><td>Không tồn lưu, thất trái và áp lực ĐMP bình thường</td><td>Không cần theo dõi định kỳ sau 6 tháng</td></tr>
+<tr><td>Rối loạn chức năng thất trái hoặc PAH tồn lưu</td><td>Mỗi 1–3 năm tùy mức độ, tại trung tâm ACHD</td></tr>
+</table></div>
+<div class="tw"><table class="t">
+<tr><th>ACC/AHA 2025 · Bảng 18 (tháng)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>Khám bác sĩ ACHD</td><td>36–60</td><td>12–60</td><td>6–12</td><td>3–6</td></tr>
+<tr><td>ECG</td><td>36–60</td><td>12–60</td><td>12</td><td>12</td></tr>
+<tr><td>Siêu âm tim qua thành ngực</td><td>36–60</td><td>12–60</td><td>12</td><td>12</td></tr>
+</table></div>
+<p class="small">A, B, C, D: giai đoạn sinh lý theo ACC/AHA. Giai đoạn A đã đóng từ nhỏ, không tồn lưu, buồng tim không giãn: có thể ngừng theo dõi tim mạch hoặc khám khi cần.</p>
+<h3>Sinh hoạt · ESC 2020</h3>
+<ul>
+<li>Không PH: không hạn chế thể thao; thai kỳ không tăng nguy cơ đáng kể.</li>
+<li>PAH: chỉ thể thao cường độ thấp; PH tiền mao mạch: khuyên không mang thai.</li>
+<li>Dự phòng viêm nội tâm mạc chỉ cho nhóm nguy cơ cao.</li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Kháng tiểu cầu sau đóng ống động mạch bằng dụng cụ.</div>
+<p class="src">Nguồn: ESC 2020 mục 4.4.5–4.4.6 [1]; ACC/AHA 2025 Bảng 18 [2].</p></article></section><section class="view sE" id="v-E" hidden><div class="vh">Lỗ bầu dục (PFO)</div><article class="pg" id="a-E">
+<h1 id="E">E1. Đột quỵ liên quan PFO: chọn bệnh nhân</h1>
+<p>PFO gặp ở khoảng 25% người lớn, đa số lành tính. <b>Đột quỵ liên quan PFO</b>: nhồi máu não thể vỏ, chất trắng lớn hoặc võng mạc, có PFO và không tìm thấy nguyên nhân khả dĩ khác. <span class="cls">SCAI 2022</span></p>
+<div class="box key"><span class="lab">Trước khi đóng</span>Hội chẩn tim mạch và thần kinh; loại trừ các nguyên nhân đột quỵ khác (rung nhĩ, xơ vữa, nguồn huyết khối từ tim, bóc tách ĐM, tăng đông). <span class="cls">SCAI 2022</span></div>
+<div class="tw"><table class="t">
+<tr><th>Tình huống đã có đột quỵ liên quan PFO · SCAI 2022</th><th>Khuyến cáo</th></tr>
+<tr><td>18–60 tuổi → đóng PFO thay vì chỉ kháng tiểu cầu</td><td><b>Mạnh</b>, chứng cứ vừa</td></tr>
+<tr><td>≥60 tuổi → đóng PFO thay vì kháng tiểu cầu lâu dài</td><td>Có điều kiện, rất thấp</td></tr>
+<tr><td>18–60 tuổi, không có chỉ định kháng đông khác → đóng + kháng tiểu cầu thay vì kháng đông đơn thuần</td><td>Có điều kiện, thấp</td></tr>
+<tr><td>Tăng đông, DVT hoặc PE cần kháng đông suốt đời → đóng + kháng đông suốt đời</td><td>Có điều kiện, rất thấp</td></tr>
+<tr><td>Có tiền sử rung nhĩ → không đóng thường quy</td><td>Có điều kiện, rất thấp</td></tr>
+<tr><td>Thời gian từ đột quỵ đã lâu</td><td>Không khuyến cáo (thiếu dữ liệu)</td></tr>
+</table></div>
+<p class="small">Khuyến cáo 18–60 tuổi không phụ thuộc giải phẫu (phình vách liên nhĩ, cỡ shunt). RoPE ≥7 có thể nhận diện BN được lợi nhiều hơn. <span class="cls">SCAI 2022</span></p>
+<p class="src">Nguồn: SCAI 2022, khuyến cáo 2.1–4.3 [13].</p></article><article class="pg" id="a-p29">
+<h1 id="p29">E2. Lợi ích, nguy cơ và chỉ định ngoài đột quỵ</h1>
+<h3>Từ các RCT · SCAI 2022</h3>
+<ul>
+<li>Đột quỵ tái phát: RR 0,26 (KTC 95% 0,12–0,58) khi đóng PFO so với kháng tiểu cầu.</li>
+<li>Rung nhĩ: RR 7,33 (2,41–22,25); 86% xảy ra trong 45 ngày đầu. Biến cố liên quan dụng cụ/thủ thuật 4,5%.</li>
+</ul>
+<h3>Phân loại PASCAL · SCOPE 2026 (6 RCT, 3.740 BN)</h3>
+<div class="tw"><table class="t">
+<tr><th>PASCAL</th><th>Đột quỵ tái phát 5 năm</th><th>Rung nhĩ muộn tăng</th></tr>
+<tr><td>Probable (37%)</td><td>−2,5%</td><td>+1,3%</td></tr>
+<tr><td>Possible (48%)</td><td>−3,4%</td><td>+1,1%</td></tr>
+<tr><td>Unlikely (15%)</td><td>+0,4% (không giảm)</td><td>+4,6%</td></tr>
+</table></div>
+<p class="small">Khoảng 4/5 BN (probable, possible) có lợi ròng; 1/5 (unlikely) có hại ròng khi đóng. <span class="cls">Saver 2026</span></p>
+<h3>Không có đột quỵ liên quan PFO · SCAI 2022</h3>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>Khuyến cáo (có điều kiện)</th></tr>
+<tr><td>Hội chứng platypnea-orthodeoxia, đã loại nguyên nhân thiếu oxy khác</td><td>Đóng</td></tr>
+<tr><td>Thuyên tắc hệ thống, đã loại nguồn khác</td><td>Đóng</td></tr>
+<tr><td>Migraine; thợ lặn bị DCI; tăng đông; phình vách liên nhĩ; TIA; DVT</td><td>Không đóng thường quy</td></tr>
+</table></div>
+<p class="src">Nguồn: SCAI 2022 [13]; Saver 2026 [14].</p></article><article class="pg" id="a-p30">
+<h1 id="p30">E3. Đánh giá và kỹ thuật đóng PFO</h1>
+<ul class="chk">
+<li>Siêu âm cản âm (bọt) lúc nghỉ và Valsalva: xác định shunt phải–trái <span class="th">thực hành</span></li>
+<li>TEE: chiều dài đường hầm, phình vách liên nhĩ, gờ, mạng Chiari/van Eustachi, loại trừ ASD kèm <span class="th">thực hành</span></li>
+<li>Holter ECG tìm rung nhĩ trước khi kết luận đột quỵ liên quan PFO <span class="th">thực hành</span></li>
+</ul>
+<ul>
+<li>Đi qua đường hầm từ TM đùi phải; dụng cụ chọn theo giải phẫu (đường hầm dài, vách dày, phình vách). <span class="th">thực hành</span></li>
+<li>Kiểm tra vị trí bằng siêu âm (TEE hoặc ICE) và chụp trước khi thả. <span class="th">thực hành</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Chọn cỡ dụng cụ PFO, đường hầm dài/cứng, phác đồ kháng tiểu cầu sau đóng (loại thuốc, thời gian) theo các RCT và đồng thuận châu Âu 2019 [15]: đang đối chiếu toàn văn. Cần danh sách dụng cụ PFO khoa đang dùng.</div>
+<div class="box warn"><span class="lab">⚠ Sau đóng</span>Rung nhĩ mới thường xuất hiện sớm (phần lớn trong 45 ngày): dặn BN báo khi hồi hộp. <span class="cls">SCAI 2022</span></div>
+<p class="src">Nguồn: SCAI 2022 [13]; Pristipino 2019 [15]; mục đánh dấu "thực hành" chờ đối chiếu.</p></article></section><section class="view sF" id="v-F" hidden><div class="vh">Nong van động mạch phổi</div><article class="pg" id="a-F">
+<h1 id="F">F1. Hẹp đường ra thất phải: phân loại và mức độ</h1>
+<div class="tw"><table class="t">
+<tr><th>Mức</th><th>Đặc điểm · ESC 2020</th></tr>
+<tr><td>Dưới phễu (DCRV)</td><td>Hay kèm VSD; hẹp tiến triển theo thời gian</td></tr>
+<tr><td>Phễu</td><td>Kèm VSD, tứ chứng Fallot, hoặc phì đại phản ứng sau hẹp van; tắc nghẽn <b>động</b></td></tr>
+<tr><td>Van</td><td>Thường đơn độc. Đa số van hình vòm, lỗ trung tâm hẹp, gốc van còn di động. Van loạn sản (lá dày, kém di động) 15–20%, hay gặp trong hội chứng Noonan. Có thể vôi hóa muộn</td></tr>
+<tr><td>Trên van, nhánh ĐMP</td><td>Hiếm đơn độc; Williams-Beuren, Noonan, rubella bẩm sinh, Alagille. Hẹp đường kính ≥50% thường có ý nghĩa</td></tr>
+</table></div>
+<h3>Mức độ hẹp van ĐMP</h3>
+<div class="tw"><table class="t">
+<tr><th>Mức độ</th><th>Chênh áp đỉnh (vận tốc đỉnh)</th></tr>
+<tr><td>Nhẹ</td><td>&lt;36 mmHg (&lt;3 m/s)</td></tr>
+<tr><td>Vừa</td><td>36–64 mmHg (3–4 m/s)</td></tr>
+<tr><td>Nặng</td><td>&gt;64 mmHg (&gt;4 m/s); chênh áp trung bình &gt;35–40 mmHg</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Doppler dễ sai</span>Hẹp dài hoặc nhiều tầng nối tiếp: Bernoulli đánh giá <b>quá cao</b>, nên ước áp lực thất phải bằng phổ hở ba lá. Chức năng thất phải giảm (lưu lượng thấp): chênh áp đánh giá <b>thấp</b>. <span class="cls e">ESC 2020</span></div>
+<p class="small">Hẹp nhẹ chưa can thiệp ở người lớn thường không tiến triển; hẹp vừa có thể tiến triển do vôi hóa hoặc phì đại dưới van. <span class="cls e">ESC 2020</span></p>
+<p class="src">Nguồn: ESC 2020 mục 4.8.1–4.8.3 [1]; ACC/AHA 2025 Bảng 27 [2].</p></article><article class="pg" id="a-p32">
+<h1 id="p32">F2. Chỉ định can thiệp</h1>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>ESC 2020</th><th>ACC/AHA 2025</th></tr>
+<tr><td>Hẹp van, giải phẫu phù hợp → nong van bằng bóng là lựa chọn hàng đầu</td><td>I C</td><td>1 B-NR (có triệu chứng, hẹp vừa–nặng)</td></tr>
+<tr><td>Hẹp nặng (chênh áp đỉnh &gt;64 mmHg), không cần thay van → can thiệp bất kể triệu chứng</td><td>I C</td><td>2a C-EO (không triệu chứng, hẹp nặng)</td></tr>
+<tr><td>Chênh áp &lt;64 mmHg kèm: triệu chứng do hẹp, chức năng thất phải giảm hoặc hở ba lá ≥ vừa tiến triển, shunt phải–trái qua ASD/VSD</td><td>IIa C</td><td>1 C-LD (không triệu chứng, hẹp vừa–nặng kèm hở ba lá ≥ vừa hoặc bất kỳ rối loạn chức năng thất phải)</td></tr>
+<tr><td>Không nong được hoặc nong kém → thay van</td><td>I C nếu nặng có triệu chứng; không triệu chứng khi giảm gắng sức, thất phải xấu đi/hở ba lá ≥ vừa, RVSP &gt;80 mmHg, shunt phải–trái</td><td>1 B-NR (có triệu chứng)</td></tr>
+<tr><td>Hẹp nhánh ĐMP ngoại vi: hẹp &gt;50% đường kính và RVSP &gt;50 mmHg và/hoặc giảm tưới máu phổi → can thiệp qua catheter</td><td>IIa C</td><td>—</td></tr>
+</table></div>
+<h3>Chọn phẫu thuật thay vì nong · ESC 2020</h3>
+<ul>
+<li>Hẹp dưới phễu hoặc phễu, vòng van thiểu sản, van loạn sản.</li>
+<li>Tổn thương kèm cần mổ: hở phổi nặng, hở ba lá nặng.</li>
+</ul>
+<p class="small">ĐMP giãn to rất ít khi vỡ (mạch áp lực thấp, đàn hồi tốt), thường không cần can thiệp. <span class="cls e">ESC 2020</span></p>
+<p class="src">Nguồn: ESC 2020 tr. 608–610 [1]; ACC/AHA 2025 tr. 892–893 [2].</p></article><article class="pg" id="a-p33">
+<h1 id="p33">F3. Kỹ thuật, kết quả và theo dõi</h1>
+<ul>
+<li>Đo vòng van ĐMP trên phim chụp thất phải (nghiêng và thẳng); đo áp lực thất phải và chênh áp qua van trước và sau nong. <span class="th">thực hành</span></li>
+<li>Một bóng hoặc hai bóng; chuỗi Jarrar 1999 dùng tỷ lệ bóng/vòng van 1,4 ± 0,38 (1–1,8). <span class="cls">Jarrar 1999</span></li>
+<li>Tăng chênh áp phễu ngay sau nong (phì đại phản ứng) thường tự hết khi theo dõi. <span class="cls">Jarrar 1999</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Tỷ lệ bóng/vòng van khuyến cáo, xử trí "thất phải tự sát" sau nong (dịch, chẹn beta), liều heparin: đang tra đồng thuận AHA/SCAI về can thiệp nhi khoa.</div>
+<div class="tw"><table class="t">
+<tr><th>Kết quả ở người lớn</th><th>Số liệu</th></tr>
+<tr><td>Kaul 1993, n=40, 18–56 tuổi</td><td>Chênh áp đỉnh 107 → 37 mmHg; theo dõi 31 mmHg</td></tr>
+<tr><td>Jarrar 1999, n=62, theo dõi 1–10 năm</td><td>Tái hẹp 4,8%, hay gặp ở van loạn sản; hở phổi nhẹ–vừa 39%</td></tr>
+<tr><td>Galian-Gay 2020, n=158 đã sửa (mổ hoặc nong), theo dõi trung vị 27 năm</td><td>Tái can thiệp 38,6%, chủ yếu thay van ĐMP (17,7%); tuổi lúc sửa và tím trước sửa dự báo biến chứng</td></tr>
+</table></div>
+<h3>Theo dõi</h3>
+<ul>
+<li>Suốt đời, siêu âm định kỳ; đa số khám mỗi năm. Hẹp nhẹ hoặc tồn lưu nhẹ: mỗi 5 năm. Hở phổi tồn lưu có thể cần can thiệp lại khi có triệu chứng hoặc thất phải giãn/giảm chức năng. <span class="cls e">ESC 2020</span></li>
+</ul>
+<div class="tw"><table class="t">
+<tr><th>ACC/AHA 2025 · Bảng 28 (tháng)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>Khám bác sĩ ACHD</td><td>36–60</td><td>24</td><td>6–12</td><td>3–6</td></tr>
+<tr><td>ECG; siêu âm tim</td><td>36–60</td><td>24</td><td>12</td><td>12</td></tr>
+</table></div>
+<p class="src">Nguồn: ESC 2020 mục 4.8.5 [1]; ACC/AHA 2025 Bảng 28 [2]; Kaul 1993 [16]; Jarrar 1999 [17]; Galian-Gay 2020 [18].</p></article></section><section class="view sG" id="v-G" hidden><div class="vh">Hẹp eo động mạch chủ</div><article class="pg" id="a-G">
+<h1 id="G">G1. Bệnh cảnh và tổn thương kèm</h1>
+<p>Hẹp eo là một phần của <b>bệnh lý động mạch toàn thể</b>. Hẹp khu trú hoặc đoạn dài thiểu sản (quai), thường ở chỗ ống động mạch đổ vào. <span class="cls e">ESC 2020</span></p>
+<div class="tw"><table class="t">
+<tr><th>Tổn thương kèm · ESC 2020</th><th>Tần suất</th></tr>
+<tr><td>Van ĐMC hai mảnh</td><td>Đến 85%</td></tr>
+<tr><td>ĐM dưới đòn phải xuất phát bất thường</td><td>4–5%</td></tr>
+<tr><td>Phình mạch não</td><td>Đến 10%</td></tr>
+<tr><td>Khác</td><td>Phình ĐMC lên, hẹp dưới/trên van ĐMC, hẹp (trên) van hai lá, phức hợp Shone; hội chứng Turner, Williams-Beuren</td></tr>
+</table></div>
+<h3>Diễn tiến</h3>
+<ul>
+<li>Sống lâu dài rất tốt đến 60 tuổi nếu qua tuổi vị thành niên, nhưng bệnh tật lâu dài thường gặp, chủ yếu do biến chứng ĐMC và tăng huyết áp kéo dài. <span class="cls e">ESC 2020</span></li>
+<li>Biến chứng: suy tim trái, xuất huyết não, viêm nội tâm mạc, vỡ/bóc tách ĐMC, bệnh ĐMV và mạch não sớm.</li>
+<li>Tái cấu trúc thất trái → suy tim chủ yếu EF bảo tồn, PH, rung nhĩ. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<p class="small">Người lớn thường được phát hiện khi tìm nguyên nhân tăng huyết áp (kháng trị).</p>
+<p class="src">Nguồn: ESC 2020 mục 4.6.1–4.6.2 [1]; ACC/AHA 2025 tr. 886–887 [2].</p></article><article class="pg" id="a-p35">
+<h1 id="p35">G2. Đánh giá mức độ hẹp</h1>
+<div class="tw"><table class="t">
+<tr><th>Xét nghiệm</th><th>Gợi ý hẹp có ý nghĩa · ACC/AHA 2025 Bảng 25</th></tr>
+<tr><td>Chênh HA tâm thu tay–chân</td><td>&gt;20 mmHg</td></tr>
+<tr><td>Doppler: chênh áp trung bình; MIG hiệu chỉnh</td><td>&gt;20 mmHg</td></tr>
+<tr><td>Phổ Doppler</td><td>Đuôi tâm trương ở ĐMC xuống; dòng xuôi tâm trương ở ĐMC bụng</td></tr>
+<tr><td>Thông tim: chênh áp đỉnh–đỉnh</td><td>&gt;20 mmHg</td></tr>
+<tr><td>CMR/CT: tỷ số eo (eo / ĐMC ngang cơ hoành)</td><td>&lt;0,5–0,7</td></tr>
+<tr><td>Chụp mạch</td><td>Tuần hoàn bàng hệ</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Chênh áp đánh giá thấp mức hẹp</span>Bàng hệ nhiều, suy chức năng thất trái, hẹp van ĐMC nặng, gây mê toàn thân. Khi đó dựa vào hình thái (tỷ số eo). <span class="cls a">ACC/AHA 2025</span> <span class="cls e">ESC 2020</span></div>
+<ul>
+<li>Sau mổ hoặc đặt stent: Doppler có thể cao giả do ĐMC kém đàn hồi và phục hồi áp lực. <span class="cls e">ESC 2020</span></li>
+<li>Đo HA cả 4 chi lần đầu, sau đó tay phải/chân phải (trừ khi ĐM dưới đòn phải bất thường). <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>Holter HA (tay phải) chẩn đoán tăng huyết áp. <span class="cls a">ACC/AHA 2025 · 2a B-NR</span></li>
+<li>CMR/CT trước can thiệp và theo dõi định kỳ sau sửa. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span> CT ưu tiên khi đã có stent (nhiễu ảnh CMR).</li>
+<li>Tầm soát phình mạch não bằng MR/CT. <span class="cls a">ACC/AHA 2025 · 2b B-NR</span></li>
+</ul>
+<p class="src">Nguồn: ESC 2020 mục 4.6.3 [1]; ACC/AHA 2025 tr. 886–889 [2].</p></article><article class="pg" id="a-p36">
+<h1 id="p36">G3. Chỉ định can thiệp</h1>
+<h3>ESC 2020 · hẹp eo và hẹp eo tái phát</h3>
+<div class="tw"><table class="t">
+<tr><th>Tình huống</th><th>Class</th></tr>
+<tr><td>Tăng HA + chênh áp không xâm lấn tăng, xác nhận đỉnh–đỉnh ≥20 mmHg → sửa (ưu tiên stent nếu khả thi)</td><td>I C</td></tr>
+<tr><td>Tăng HA + hẹp ≥50% so với ĐMC ngang cơ hoành, dù đỉnh–đỉnh &lt;20 mmHg → stent</td><td>IIa C</td></tr>
+<tr><td>HA bình thường + đỉnh–đỉnh ≥20 mmHg → stent</td><td>IIa C</td></tr>
+<tr><td>HA bình thường + hẹp ≥50%, đỉnh–đỉnh &lt;20 mmHg → stent</td><td>IIb C</td></tr>
+</table></div>
+<p class="small">Chẩn đoán tăng huyết áp nên dựa Holter HA tay phải.</p>
+<h3>ACC/AHA 2025</h3>
+<ul>
+<li>Hẹp eo nguyên phát hoặc tái phát có ý nghĩa về giải phẫu và huyết động → phẫu thuật hoặc stent qua da để phòng rối loạn chức năng thất trái không hồi phục. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>Tăng HA nhưng hẹp không có ý nghĩa huyết động → điều trị nội theo GDMT, đích HA tâm thu &lt;130 mmHg. <span class="cls a">ACC/AHA 2025 · 1 B-NR</span></li>
+<li>Tỷ số eo: đồng thuận cũ &lt;0,5; dữ liệu gần đây gợi ý &lt;0,7 có lợi nhất cho thoái triển phì đại thất trái.</li>
+</ul>
+<div class="box key"><span class="lab">Cũng cần xử trí</span>Hẹp/hở van ĐMC (van hai mảnh); phình ĐMC lên &gt;50 mm hoặc tăng nhanh; phình hoặc giả phình tại chỗ sửa cũ; phình đa giác Willis có triệu chứng hoặc lớn. <span class="cls e">ESC 2020</span></div>
+<p class="src">Nguồn: ESC 2020 tr. 603–604 [1]; ACC/AHA 2025 tr. 887–889 [2].</p></article><article class="pg" id="a-p37">
+<h1 id="p37">G4. Stent hay phẫu thuật</h1>
+<ul>
+<li>Hẹp eo nguyên phát và tái phát có giải phẫu phù hợp: stent là lựa chọn đầu tay ở nhiều trung tâm ACHD. <b>Ưu tiên stent có màng bọc</b> vì ít biến chứng ngắn và dài hạn hơn. <span class="cls e">ESC 2020</span></li>
+<li>Nong bóng đơn thuần ở người lớn chỉ để nong lại ĐMC đã đặt stent. Stent tự tiêu chủ yếu cho trẻ còn lớn. <span class="cls e">ESC 2020</span></li>
+<li>Phẫu thuật hẹp eo đơn giản: nguy cơ có thể &lt;1% nhưng tăng rõ sau 30–40 tuổi. <span class="cls e">ESC 2020</span></li>
+<li>Kết quả huyết động tức thì tương đương; stent có xu hướng tái can thiệp nhiều hơn (gãy stent, tái hẹp, phình) và thất trái thoái triển kém hoàn toàn hơn. Cá thể hóa theo giải phẫu, nguy cơ, kinh nghiệm. <span class="cls a">ACC/AHA 2025</span></li>
+</ul>
+<h3>Số liệu từ thử nghiệm COAST (stent CP)</h3>
+<div class="tw"><table class="t">
+<tr><th>Nghiên cứu</th><th>Kết quả</th></tr>
+<tr><td>COAST, 2 năm (n=105)</td><td>Đặt thành công 104/105; không tử vong thủ thuật; 6 phình ĐMC; 19 lần tái can thiệp</td></tr>
+<tr><td>COAST II, stent có màng (n=158)</td><td>Chênh áp ĐMC lên–xuống 27 → 4 mmHg; che kín tổn thương thành ĐMC 92%; biến chứng hay gặp nhất là tổn thương mạch chỗ chọc</td></tr>
+<tr><td>COAST + COAST II, 48–60 tháng (n=248)</td><td>Gãy stent tích lũy 24,4%; tái can thiệp 21,3%; phình ĐMC 6,3%; dùng thuốc hạ áp giảm 53% → 29%</td></tr>
+</table></div>
+<p class="small">Yếu tố dự báo gãy stent muộn: &lt;18 tuổi, nam, đường kính stent ≥12 mm, stent trần. Stent có màng giảm gãy stent nhưng không ngăn hoàn toàn phình muộn. <span class="cls">Holzer 2021</span></p>
+<p class="src">Nguồn: ESC 2020 mục 4.6.4 [1]; ACC/AHA 2025 [2]; Meadows 2015 [19]; Taggart 2016 [20]; Holzer 2021 [21].</p></article><article class="pg" id="a-p38">
+<h1 id="p38">G5. Kỹ thuật đặt stent và theo dõi</h1>
+<ul>
+<li>Đo chênh áp đỉnh–đỉnh qua chỗ hẹp trước và sau đặt stent; chụp ĐMC đo đường kính eo, đoạn trước và sau hẹp, ĐMC ngang cơ hoành. <span class="th">thực hành</span></li>
+<li>Chụp lại sau đặt tìm tổn thương thành ĐMC (bóc tách, phình, rách). <span class="th">thực hành</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Chọn cỡ bóng/stent theo đường kính tham chiếu, nong từng bước, tạo nhịp thất nhanh khi bung, xử trí vỡ ĐMC (bóng chẹn, stent có màng cứu nguy), heparin và kháng tiểu cầu sau đặt stent: đang tra đồng thuận chuyên gia và tờ hướng dẫn dụng cụ.</div>
+<h3>Theo dõi · ESC 2020</h3>
+<ul>
+<li>Mọi BN hẹp eo: khám ít nhất mỗi năm. Hình ảnh ĐMC (ưu tiên CMR) thường mỗi 3–5 năm, tùy bệnh nền.</li>
+<li>Chênh HA tâm thu tay–chân ≥20 mmHg → nghi tái hẹp, cần thông tim xác nhận và điều trị.</li>
+<li>Sửa bằng miếng vá (Dacron) dễ phình tại chỗ sửa; ống ghép dễ giả phình: chụp định kỳ.</li>
+</ul>
+<div class="tw"><table class="t">
+<tr><th>ACC/AHA 2025 · Bảng 24 (tháng)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>Khám bác sĩ ACHD; ECG</td><td>24</td><td>24</td><td>12</td><td>6</td></tr>
+<tr><td>Siêu âm tim qua thành ngực</td><td>24</td><td>24</td><td>12</td><td>12</td></tr>
+</table></div>
+<p class="small">Không phình, không hẹp tồn lưu: CMR/CT mỗi 5 năm. Tăng HA gắng sức: HA tâm thu đỉnh gắng sức &gt;210 mmHg (nam), &gt;190 mmHg (nữ); BN đang điều trị hạ áp: test gắng sức mỗi 5 năm. <span class="cls a">ACC/AHA 2025</span></p>
+<p class="src">Nguồn: ESC 2020 mục 4.6.5 [1]; ACC/AHA 2025 Bảng 24 và tr. 888 [2].</p></article></section><section class="view sH" id="v-H" hidden><div class="vh">Xử trí biến chứng chung</div><article class="pg" id="a-H">
+<h1 id="H">H1. Bảng nhanh: biến chứng theo thủ thuật</h1>
+<div class="tw"><table class="t">
+<tr><th>Thủ thuật</th><th>Biến chứng cần nhớ</th><th>Số liệu</th></tr>
+<tr><td>Đóng ASD</td><td>Trôi dụng cụ</td><td>0,7%; 80% trong 24 giờ <span class="cls">Pilati 2026</span></td></tr>
+<tr><td></td><td>Erosion</td><td>0,13% (trẻ em 0,19%, người lớn 0,09%) <span class="cls">Pilati 2026</span></td></tr>
+<tr><td>Đóng VSD quanh màng</td><td>Block nhĩ thất hoàn toàn; tổn thương van</td><td>1,1%; 4,1% <span class="cls">Santhanam 2018</span></td></tr>
+<tr><td>Đóng PFO</td><td>Rung nhĩ (phần lớn ≤45 ngày)</td><td>RR 7,33 <span class="cls">SCAI 2022</span></td></tr>
+<tr><td>Đóng PDA ở trẻ ≤1,5 kg</td><td>Biến cố nặng; tử vong thủ thuật</td><td>8%; 2% <span class="cls">Bischoff 2021</span></td></tr>
+<tr><td>Stent hẹp eo</td><td>Gãy stent; phình ĐMC; tổn thương mạch chỗ chọc</td><td>24,4% và 6,3% sau 4–5 năm <span class="cls">Holzer 2021</span></td></tr>
+<tr><td>Nong van ĐMP</td><td>Hở phổi; tái hẹp (van loạn sản)</td><td>39% nhẹ–vừa; 4,8% <span class="cls">Jarrar 1999</span></td></tr>
+</table></div>
+<div class="box key"><span class="lab">Chuẩn bị trước mọi ca</span>Snare các cỡ và sheath cỡ lớn để thu hồi sẵn trong phòng; bộ chọc dịch màng tim; ngoại khoa tim biết lịch can thiệp. <span class="th">thực hành</span></div>
+<p class="src">Nguồn: Pilati 2026 [6]; Santhanam 2018 [7]; Bischoff 2021 [11]; Holzer 2021 [21]; Jarrar 1999 [17]; SCAI 2022 [13].</p></article><article class="pg" id="a-p40">
+<h1 id="p40">H2. Trôi dụng cụ</h1>
+<ul>
+<li>ASD: 80% xảy ra trong 24 giờ đầu; 29% phải lấy bằng phẫu thuật; không có tử vong dù xử trí cách nào. <span class="cls">Pilati 2026</span></li>
+<li>Lấy qua da dụng cụ ASD/PFO: đa số dùng một snare, gần như luôn thành công; hai dụng cụ (snare + snare, snare + kìm sinh thiết) và snare cổ ngỗng cũng thành công 100% trong các báo cáo. <span class="cls">Khosravi 2024</span></li>
+<li>Thử nghiệm trên mô hình: dụng cụ ASD bắt bằng một snare hoặc hai snare với <b>sheath đủ lớn</b>; dụng cụ PDA thì loại snare và <b>vị trí bắt</b> quyết định thành công. <span class="cls">Fujii 2023</span></li>
+</ul>
+<h3>Trình tự <span class="th">thực hành</span></h3>
+<div class="num"><span class="n">1</span><div>Ổn định huyết động, xác định vị trí dụng cụ (soi, siêu âm); dụng cụ trong thất có thể gây rối loạn nhịp, kẹt van.</div></div>
+<div class="num"><span class="n">2</span><div>Kéo dụng cụ về vị trí an toàn (ĐMC xuống, TM chủ dưới, ĐMP) nếu được.</div></div>
+<div class="num"><span class="n">3</span><div>Bắt vào <b>chốt (hub)</b> nếu có thể để dụng cụ thu gọn vào sheath.</div></div>
+<div class="num"><span class="n">4</span><div>Không kéo dụng cụ chưa thu gọn qua van hoặc vào sheath quá nhỏ.</div></div>
+<div class="num"><span class="n">5</span><div>Không lấy được, dụng cụ kẹt van hoặc tổn thương cấu trúc → phẫu thuật.</div></div>
+
+<p class="src">Nguồn: Pilati 2026 [6]; Khosravi 2024 [22]; Fujii 2023 [23]; trình tự: thực hành phổ biến.</p></article><article class="pg" id="a-p41">
+<h1 id="p41">H3. Tràn dịch màng tim, rối loạn nhịp, mạch máu</h1>
+<h3>Tràn dịch, ép tim, erosion</h3>
+<ul>
+<li>Tụt HA, nhịp nhanh trong hoặc sau thủ thuật: siêu âm ngay tìm dịch màng tim. <span class="th">thực hành</span></li>
+<li>Ép tim: chọc dịch màng tim; dịch tiếp tục ra hoặc nghi erosion → ngoại khoa. Tất cả ca erosion trong khảo sát Pilati đều phải mổ. <span class="cls">Pilati 2026</span></li>
+<li>Tràn dịch ít sau 24 giờ đóng ASD: theo dõi sát. <span class="cls">Amin 2004</span></li>
+</ul>
+<h3>Rối loạn nhịp và dẫn truyền</h3>
+<ul>
+<li>Block nhĩ thất mới khi thả dụng cụ VSD: thu hồi dụng cụ. <span class="th">thực hành</span></li>
+<li>Block hai bó hoặc ba bó thoáng qua sau đóng VSD: nguy cơ block hoàn toàn về sau, cần theo dõi ECG lâu dài. <span class="cls e">ESC 2020</span></li>
+</ul>
+<h3>Mạch máu</h3>
+<ul>
+<li>Stent hẹp eo bằng stent có màng: tổn thương mạch chỗ chọc là biến chứng hay gặp nhất. <span class="cls">Taggart 2016</span></li>
+<li>Vỡ, bóc tách ĐMC khi nong/đặt stent: có sẵn stent có màng cứu nguy. <span class="th">thực hành</span></li>
+</ul>
+<div class="box pend"><span class="lab">Chờ đối chiếu nguồn</span>Liều thuốc xử trí (atropin, adrenalin, protamin trung hòa heparin) cho người lớn và trẻ em (mg/kg): sẽ đưa vào phụ lục sau khi đối chiếu nguồn dược.</div>
+<p class="src">Nguồn: ESC 2020 [1]; Amin 2004 [3]; Pilati 2026 [6]; Taggart 2016 [20]; thực hành phổ biến.</p></article></section><section class="view s" id="v-TT" hidden><div class="vh">Thẻ tra cứu nhanh</div><article class="pg" id="a-TT">
+<h1 id="TT">Thẻ 1. Ngưỡng quyết định</h1>
+<div class="tw"><table class="t">
+<tr><th>Bệnh</th><th>Ngưỡng</th><th>Nguồn</th></tr>
+<tr><td>ASD, VSD, PDA: không PAH</td><td>PVR &lt;3 WU (ESC) · ≤2 WU (ACC/AHA)</td><td>[1] [2]</td></tr>
+<tr><td>Vùng xám</td><td>3–5 WU (ESC) · &gt;2 đến &lt;5 WU (ACC/AHA), cần Qp:Qs &gt;1,5</td><td>[1] [2]</td></tr>
+<tr><td>PVR cao</td><td>≥5 WU (ESC IIb) · 5–8 WU, chỉ khi về &lt;5 WU sau điều trị PAH (ACC/AHA)</td><td>[1] [2]</td></tr>
+<tr><td>VSD, PDA: có hại</td><td>Eisenmenger hoặc PVR &gt;10 WU</td><td>[2]</td></tr>
+<tr><td>PDA: không đóng</td><td>Giảm bão hòa chi dưới khi gắng sức (SpO₂ &lt;90%)</td><td>[1]</td></tr>
+<tr><td>Hẹp eo ĐMC</td><td>Đỉnh–đỉnh ≥20 mmHg; hoặc hẹp ≥50% so với ĐMC ngang cơ hoành; tỷ số eo &lt;0,5–0,7</td><td>[1] [2]</td></tr>
+<tr><td>Hẹp van ĐMP nặng</td><td>Chênh áp đỉnh &gt;64 mmHg (&gt;4 m/s)</td><td>[1] [2]</td></tr>
+<tr><td>Hẹp nhánh ĐMP</td><td>Hẹp &gt;50% đường kính và RVSP &gt;50 mmHg</td><td>[1]</td></tr>
+<tr><td>PFO sau đột quỵ</td><td>18–60 tuổi: đóng (mạnh); RoPE ≥7 lợi nhiều hơn</td><td>[13]</td></tr>
+</table></div>
+<div class="box warn"><span class="lab">⚠ Định nghĩa PAH · ACC/AHA 2025</span>mPAP &gt;20 mmHg, PVR &gt;2 WU, PCWP ≤15 mmHg.</div>
+<p class="src">Nguồn: tổng hợp từ các phần A–G.</p></article><article class="pg" id="a-p43">
+<h1 id="p43">Thẻ 2. Theo dõi sau can thiệp</h1>
+<div class="tw"><table class="t">
+<tr><th>Sau thủ thuật</th><th>ESC 2020</th></tr>
+<tr><td>Đóng VSD bằng dụng cụ</td><td>Đều trong 2 năm đầu, sau đó mỗi 2–5 năm</td></tr>
+<tr><td>Đóng PDA, không tồn lưu, thất trái và PAP bình thường</td><td>Không cần theo dõi định kỳ sau 6 tháng</td></tr>
+<tr><td>PDA còn rối loạn thất trái hoặc PAH</td><td>Mỗi 1–3 năm</td></tr>
+<tr><td>Hẹp eo ĐMC (mọi BN)</td><td>Ít nhất mỗi năm; hình ảnh ĐMC mỗi 3–5 năm</td></tr>
+<tr><td>Hẹp van ĐMP nhẹ hoặc tồn lưu nhẹ</td><td>Mỗi 5 năm</td></tr>
+</table></div>
+<div class="tw"><table class="t">
+<tr><th>ACC/AHA 2025 · khám ACHD (tháng)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>PDA (Bảng 18)</td><td>36–60</td><td>12–60</td><td>6–12</td><td>3–6</td></tr>
+<tr><td>Hẹp eo ĐMC (Bảng 24)</td><td>24</td><td>24</td><td>12</td><td>6</td></tr>
+<tr><td>Hẹp van ĐMP (Bảng 28)</td><td>36–60</td><td>24</td><td>6–12</td><td>3–6</td></tr>
+</table></div>
+<div class="box key"><span class="lab">Dặn BN quay lại ngay</span>Đau ngực, khó thở, ngất sau đóng ASD (erosion); hồi hộp sau đóng PFO (rung nhĩ); HA tay cao trở lại sau stent hẹp eo.</div>
+<p class="src">Nguồn: ESC 2020 [1]; ACC/AHA 2025 [2]; Amin 2004 [3]; SCAI 2022 [13].</p></article></section><section class="view s" id="v-VT" hidden><div class="vh">Viết tắt</div><article class="pg" id="a-VT">
+<h1 id="VT">Viết tắt</h1><div class="tw"><table class="t"><tr><td><b>ACHD</b></td><td>Bệnh tim bẩm sinh người lớn</td><td><b>PCWP</b></td><td>Áp lực mao mạch phổi bít</td></tr><tr><td><b>ASD</b></td><td>Thông liên nhĩ</td><td><b>PDA</b></td><td>Còn ống động mạch</td></tr><tr><td><b>CMR</b></td><td>Cộng hưởng từ tim</td><td><b>PE</b></td><td>Thuyên tắc phổi</td></tr><tr><td><b>CoA</b></td><td>Hẹp eo động mạch chủ</td><td><b>PFO</b></td><td>Lỗ bầu dục</td></tr><tr><td><b>DCI</b></td><td>Bệnh giảm áp (thợ lặn)</td><td><b>PH</b></td><td>Tăng áp phổi</td></tr><tr><td><b>DCRV</b></td><td>Thất phải hai buồng</td><td><b>PVR</b></td><td>Kháng lực mạch phổi</td></tr><tr><td><b>DVT</b></td><td>Huyết khối TM sâu</td><td><b>Qp:Qs</b></td><td>Tỷ lệ lưu lượng phổi/hệ thống</td></tr><tr><td><b>GDMT</b></td><td>Điều trị nội khoa theo khuyến cáo</td><td><b>RoPE</b></td><td>Thang điểm nguy cơ ngược dòng PFO</td></tr><tr><td><b>ICE</b></td><td>Siêu âm trong buồng tim</td><td><b>RVSP</b></td><td>Áp lực tâm thu thất phải</td></tr><tr><td><b>IE</b></td><td>Viêm nội tâm mạc nhiễm khuẩn</td><td><b>TEE</b></td><td>Siêu âm tim qua thực quản</td></tr><tr><td><b>LOE</b></td><td>Mức chứng cứ</td><td><b>TIA</b></td><td>Thiếu máu não thoáng qua</td></tr><tr><td><b>MIG</b></td><td>Chênh áp tức thời tối đa</td><td><b>VSD</b></td><td>Thông liên thất</td></tr><tr><td><b>mPAP</b></td><td>Áp lực ĐMP trung bình</td><td><b>WU</b></td><td>Đơn vị Wood</td></tr><tr><td><b>PAH</b></td><td>Tăng áp ĐM phổi</td><td><b></b></td><td></td></tr></table></div>
+</article></section><section class="view s" id="v-TL" hidden><div class="vh">Tài liệu tham khảo</div><article class="pg" id="a-TL">
+<h1 id="TL">Tài liệu tham khảo</h1><ol class="refs" start="1"><li>Baumgartner H, De Backer J, Babu-Narayan SV, et al. 2020 ESC Guidelines for the management of adult congenital heart disease. Eur Heart J 2021;42:563-645. doi:10.1093/eurheartj/ehaa554</li><li>Gurvitz M, Krieger EV, et al. 2025 ACC/AHA/HRS/ISACHD/SCAI Guideline for the management of adults with congenital heart disease. J Am Coll Cardiol 2026;87:822-976. doi:10.1016/j.jacc.2025.09.006</li><li>Amin Z, Hijazi ZM, Bass JL, et al. Erosion of Amplatzer septal occluder device after closure of secundum atrial septal defects. Catheter Cardiovasc Interv 2004;63:496-502. doi:10.1002/ccd.20211</li><li>Crawford GB, Brindis RG, Krucoff MW, et al. Percutaneous atrial septal occluder devices and cardiac erosion: a review. Catheter Cardiovasc Interv 2012;80:157-67. doi:10.1002/ccd.24347</li><li>Thomson JDR, Qureshi SA. Device closure of secundum atrial septal defect and the risk of cardiac erosion. Echo Res Pract 2015;2:R73-8. doi:10.1530/ERP-15-0023</li><li>Pilati M, Kraseman T, Gnan E, et al. Erosion and embolization after transcatheter atrial septal defect closure: findings from a multicenter international survey. Int J Cardiol 2026;464:134746. doi:10.1016/j.ijcard.2026.134746</li><li>Santhanam H, Yang L, Chen Z, et al. A meta-analysis of transcatheter device closure of perimembranous ventricular septal defect. Int J Cardiol 2018;254:75-83. doi:10.1016/j.ijcard.2017.12.011</li><li>El-Kadeem S, El Nemr S, El Amrousy D, et al. Comparison of transcatheter versus surgical closure of perimembranous VSD in pediatric patients: a systematic review and meta-analysis. J Saudi Heart Assoc 2019;31:188-97. doi:10.1016/j.jsha.2019.06.002</li><li>Kabadayı B, et al. Konar-MFO in transcatheter ventricular septal defect closure: a systematic review and meta-analysis. Catheter Cardiovasc Interv 2025;106:325-35. doi:10.1002/ccd.31560</li><li>Krichenko A, Benson LN, Burrows P, et al. Angiographic classification of the isolated, persistently patent ductus arteriosus and implications for percutaneous catheter occlusion. Am J Cardiol 1989;63:877-80. doi:10.1016/0002-9149(89)90064-7</li><li>Bischoff AR, Jasani B, Sathanandam SK, et al. Percutaneous closure of patent ductus arteriosus in infants 1.5 kg or less: a meta-analysis. J Pediatr 2021;230:84-92. doi:10.1016/j.jpeds.2020.10.035</li><li>Mitra S, et al. Early treatment versus expectant management of hemodynamically significant patent ductus arteriosus for preterm infants. Cochrane Database Syst Rev 2025. doi:10.1002/14651858.CD013278.pub3</li></ol>
+</article><article class="pg" id="a-p46">
+<h1 id="p46">Tài liệu tham khảo (tiếp)</h1><ol class="refs" start="13"><li>Kavinsky CJ, Szerlip M, Goldsweig AM, et al. SCAI guidelines for the management of patent foramen ovale. J Soc Cardiovasc Angiogr Interv 2022;1:100039. doi:10.1016/j.jscai.2022.100039</li><li>Saver JL, Kent DM, Kasner SE, et al. Patent foramen ovale closure in stroke and the PASCAL classification system. JAMA Neurol 2026;83:242-9. doi:10.1001/jamaneurol.2025.5446</li><li>Pristipino C, Sievert H, D'Ascenzo F, et al. European position paper on the management of patients with patent foramen ovale. Eur Heart J 2019;40:3182-95. doi:10.1093/eurheartj/ehy649</li><li>Kaul UA, Singh B, Tyagi S, et al. Long-term results after balloon pulmonary valvuloplasty in adults. Am Heart J 1993;126:1152-5. doi:10.1016/0002-8703(93)90668-y</li><li>Jarrar M, Betbout F, Farhat MB, et al. Long-term invasive and noninvasive results of percutaneous balloon pulmonary valvuloplasty in children, adolescents, and adults. Am Heart J 1999;138:950-4. doi:10.1016/s0002-8703(99)70022-0</li><li>Galian-Gay L, Gordon B, Marsal JR, et al. Determinants of long-term outcome of repaired pulmonary valve stenosis. Rev Esp Cardiol 2020;73:131-8. doi:10.1016/j.rec.2019.02.014</li><li>Meadows J, Minahan M, McElhinney DB, et al. Intermediate outcomes in the prospective, multicenter Coarctation of the Aorta Stent Trial (COAST). Circulation 2015;131:1656-64. doi:10.1161/CIRCULATIONAHA.114.013937</li><li>Taggart NW, Minahan M, Cabalka AK, et al. Immediate outcomes of covered stent placement for treatment or prevention of aortic wall injury associated with coarctation of the aorta (COAST II). JACC Cardiovasc Interv 2016;9:484-93. doi:10.1016/j.jcin.2015.11.038</li><li>Holzer RJ, Gauvreau K, McEnaney K, et al. Long-term outcomes of the Coarctation of the Aorta Stent Trials. Circ Cardiovasc Interv 2021;14:e010308. doi:10.1161/CIRCINTERVENTIONS.120.010308</li><li>Khosravi A, Mirbod SM, Boshtam M, et al. Various techniques for transcatheter retrieval of the atrial septal defect or patent foramen ovale closure devices: a systematic review. J Invasive Cardiol 2024;36(4). doi:10.25270/jic/23.00290</li><li>Fujii T, Sugiyama H, Kanazawa H, et al. Transcatheter retrieval of atrial septal defect and patent ductus arteriosus occluder: a guidance for device retrieval based on comprehensive bench tests. Cardiol Young 2023;33:1597-605. doi:10.1017/S1047951122002864</li></ol><p class="small muted" style="margin-top:3mm">Nhãn "thực hành": thực hành phổ biến, chưa có khuyến cáo chính thức. Hộp tím "Chờ đối chiếu nguồn": nội dung chưa có số liệu đã kiểm.</p>
+</article></section></main></div>
+<script>
+const IDX=[{"i": "A1", "t": "A1. Đo huyết động và tính shunt", "v": "Nền tảng chung", "n": "a1. do huyet dong va tinh shunt a1. do huyet dong va tinh shunt thong tim chan doan khi sieu am goi y tang ap luc dmp khi nao phai thong tim shunt co dau hieu tang ap phoi tren doppler: thong tim, gom ca test phan ung mach phoi, van can thiet de quyet dinh dong. esc 2020 asd co dau hieu tang ap luc dmp khong xam lan: bat buoc do pvr xam lan. esc 2020 · i c asd, vsd, pda chua dong: danh gia pah de quyet dinh dieu tri va dong lo. acc/aha 2025 · 1 c-eo / 1 b-nr lay mau bao hoa oxy lay nhanh, cung fio₂, benh nhan on dinh; ghi fio₂ va tinh trang an than/tho may. thuc hanh svo₂ tron khi co shunt nhi: tinh tu tm chu tren va duoi (flamm). thuc hanh khong lay duoc mau tm phoi: dung sao₂ he thong neu khong co shunt phai-trai. thuc hanh cong thuc qp/qs = (sao₂ − svo₂) / (spvo₂ − spao₂) svo₂ (flamm) = (3 × svc + 1 × ivc) / 4 pvr (wu) = (mpap − pawp) / qp · pvri = pvr × bsa ⚠ luu y pvr can qp tinh theo nguyen ly fick; do vo₂ thuc cho cung luong chinh xac nhat esc 2020 . vo₂ gia dinh co the sai lech nhieu, ghi ro cach lay vo₂ trong bien ban.", "s": "Thông tim chẩn đoán khi siêu âm gợi ý tăng áp lực ĐMP Khi nào phải thông tim Shunt có dấu hiệu tăng áp phổi trên Doppler: thông tim, gồm cả "}, {"i": "A2", "t": "A2. Tăng áp phổi và quyết định đóng lỗ", "v": "Nền tảng chung", "n": "a2. tang ap phoi va quyet dinh dong lo a2. tang ap phoi va quyet dinh dong lo hai guideline dung nguong pvr khac nhau: dat canh nhau, khong tron dinh nghia · acc/aha 2025 pah tien mao mach: mpap >20 mmhg, pvr >2 wu, pcwp ≤15 mmhg. \"benh that trai dang ke\": ap luc nhi trai tang man ≥15 mmhg. muc pvr esc 2020 acc/aha 2025 khong pah <3 wu → dong (i) ≤2 wu → dong (1) vung xam 3–5 wu, qp:qs >1,5 → nen dong (iia) >2 den <5 wu, qp:qs ≥1,5 → hop ly dong (2a) cao ≥5 wu: dieu tri pah; dong khi pvr ve <5 wu (iib; asd dong co lo) 5–8 wu: dong neu pvr ve <5 wu sau dieu tri pah (asd 2a; vsd, pda 2b) rat cao eisenmenger, pvr ≥5 wu du dieu tri, giam bao hoa khi gang suc → khong dong (iii) eisenmenger; vsd, pda co pvr >10 wu → khong dong (3: harm) ⚠ khong dong hoi chung eisenmenger hoac giam bao hoa khi gang suc (esc 2020 goi y sao₂ <90%, theo kinh nghiem lam sang vi chua co nguong chinh xac). class/loe chi tiet cho tung benh: xem phan b (asd), c (vsd), d (pda).", "s": "Hai guideline dùng ngưỡng PVR khác nhau: đặt cạnh nhau, không trộn Định nghĩa · ACC/AHA 2025 PAH tiền mao mạch: mPAP &gt;20 mmHg, PVR &gt;2 "}, {"i": "p3", "t": "A2. Test phản ứng mạch phổi, test bóng", "v": "Nền tảng chung", "n": "a2. test phan ung mach phoi, test bong a2. test phan ung mach phoi, test bong test phan ung mach phoi shunt co dau hieu tang ap phoi: thong tim kem test phan ung mach phoi van can de quyet dinh dong; no hit la thuoc dung nhieu nhat. esc 2020 asd co pvr ≥5 wu: khong dung test phan ung de quyet dinh dong. dieu tri pah, danh gia lai huyet dong, chi can nhac dong co lo khi pvr <5 wu. esc 2020 vsd: vai tro cua test phan ung cap khi thong tim con tranh cai. acc/aha 2025 test bong tac lo asd + benh that trai: test bong; can nhac dong, dong co lo hoac khong dong. esc 2020 · i c asd: test bong truoc dong co the hop ly de danh gia thay doi huyet dong. acc/aha 2025 · 2b c-ld pda + pah: test bong tac ong giup tinh pvr chinh xac va chon bn dong duoc. acc/aha 2025 · 2a c-ld dieu tri pah truoc dong vsd co pvr 5–8 wu: co the dieu tri pah it nhat 3 thang, thong tim lai; dong neu pvr <5 wu, chi tai trung tam chuyen sau. acc/aha 2025 asd, vsd, pda co pah: phoi hop chuyen gia tang ap phoi. acc/aha 2025 · 1 cho doi chieu nguon tieu chuan \"dap ung\" khi test no trong shunt: hai guideline khong neu nguong thong nhat; se tra y van.", "s": "Test phản ứng mạch phổi Shunt có dấu hiệu tăng áp phổi: thông tim kèm test phản ứng mạch phổi vẫn cần để quyết định đóng; NO hít là thuốc dù"}, {"i": "A3", "t": "A3. Hình ảnh trước thủ thuật", "v": "Nền tảng chung", "n": "a3. hinh anh truoc thu thuat a3. hinh anh truoc thu thuat phuong tien dung de tte phat hien, theo doi; han che khi danh gia toan bo vach lien nhi va tm phoi o nguoi lon tee kich thuoc, hinh thai, go asd; mot so tm phoi do lac cho (nhat la sinus venosus) cmr tm phoi do lac cho o xa; dinh luong shunt, the tich that phai; khong tia xa ct tim giai phau tm phoi, dmc (hep eo), bn co stent cu asd chua dong: cmr, tee hoac ct de xac dinh kich thuoc, hinh thai, go va tm phoi. acc/aha 2025 · 1 b-nr vsd quanh mang truoc sua: loai tru tac nghen duong ra that phai, dcrv. acc/aha 2025 · 1 b-nr hep eo dmc chua sua: hinh anh cat lop danh gia muc do va giai phau dmc nguc. acc/aha 2025 · 1 b-nr truoc phau thuat: hinh anh mach vanh o nam >40 tuoi, nu man kinh hoac co yeu to nguy co. esc 2020", "s": "Phương tiện Dùng để TTE Phát hiện, theo dõi; hạn chế khi đánh giá toàn bộ vách liên nhĩ và TM phổi ở người lớn TEE Kích thước, hình thái, gờ"}, {"i": "p5", "t": "A3. Hình ảnh trong thủ thuật", "v": "Nền tảng chung", "n": "a3. hinh anh trong thu thuat a3. hinh anh trong thu thuat tee ice gay me thuong can gay me/an than sau thuong chi can an than nhe nguoi lam them bac si sieu am bac si can thiep tu lam duong vao thuc quan them mot duong tm dui 3d co (en face) tuy he thong bang tren la thuc hanh pho bien. thuc hanh mat cat tee cho asd truc ngan ~30–60°: go dmc, go sau. thuc hanh bicaval ~90–110°: go svc, go ivc. thuc hanh 4 buong ~0°: go van nhi that, go sau. thuc hanh do go va ca thieu go: xem phan b. cho doi chieu nguon nguon cho goc dau do va bang tee/ice (huong dan sieu am can thiep cua ase).", "s": "TEE ICE Gây mê Thường cần gây mê/an thần sâu Thường chỉ cần an thần nhẹ Người làm Thêm bác sĩ siêu âm Bác sĩ can thiệp tự làm Đường vào Thực"}, {"i": "A4", "t": "A4. Chuẩn bị bệnh nhân", "v": "Nền tảng chung", "n": "a4. chuan bi benh nhan a4. chuan bi benh nhan kiem truoc thu thuat hinh anh du de chon dung cu (a3); ket qua thong tim neu co tang ap phoi (a1–a2). ecg nen: block nhi that truoc dong vsd quanh mang; rung/cuong nhi o asd lon tuoi. tien su di ung nickel, chong chi dinh khang tieu cau. duong vao: tm dui (asd, pfo, vsd qua vong nhi-that), dm dui (vsd, pda, hep eo); sieu am mach khi choc. phau thuat tim san sang ho tro (lay dung cu troi, thung tim). danh sach kiem la thuc hanh pho bien. thuc hanh gay me/an than theo phuong tien hinh anh (tee thuong can gay me; ice/tte an than nhe) va tuoi benh nhan. thuc hanh cho doi chieu nguon heparin trong thu thuat (lieu nguoi lon, tre em ui/kg, dich act) va khang sinh du phong quanh thu thuat: chua dien so.", "s": "Kiểm trước thủ thuật Hình ảnh đủ để chọn dụng cụ (A3); kết quả thông tim nếu có tăng áp phổi (A1–A2). ECG nền: block nhĩ thất trước đóng VSD"}, {"i": "p7", "t": "A4. Thuốc sau đóng lỗ", "v": "Nền tảng chung", "n": "a4. thuoc sau dong lo a4. thuoc sau dong lo khang tieu cau sau dong asd thuoc nguoi lon tre em thoi gian aspirin toi thieu 75 mg uong 1 lan/ngay cho nguon it nhat 6 thang nguon: esc 2020 muc 4.1.4 (nguoi lon). esc 2020 du phong viem noi tam mac sau dong asd bang dung cu: du phong viem noi tam mac trong 6 thang. esc 2020 cho doi chieu nguon phac do khang sinh du phong cu the (esc 2023 viem noi tam mac); khang tieu cau sau dong vsd, pda, pfo, sau stent hep eo; lieu aspirin tre em.", "s": "Kháng tiểu cầu sau đóng ASD Thuốc Người lớn Trẻ em Thời gian Aspirin Tối thiểu 75 mg uống 1 lần/ngày chờ nguồn Ít nhất 6 tháng Nguồn: ESC 20"}, {"i": "A5", "t": "A5. Bộ vật tư cơ bản", "v": "Nền tảng chung", "n": "a5. bo vat tu co ban a5. bo vat tu co ban nhom gom duong vao sheath tm va dm dui cac co ong thong multipurpose, pigtail, judkins phai, ong thong do ap luc co lo ben day dan day ai nuoc, day cung (dat sheath tha), day trao doi dai do kich thuoc bong do (sizing balloon) tha dung cu sheath va cap tha theo tung loai dung cu cuu ho snare cac co, bioptome, sheath lon hon de thu dung cu hinh anh dau do tee hoac catheter ice danh sach tham khao theo thuc hanh pho bien. thuc hanh cho doi chieu nguon danh sach dung cu dong lo khoa dang dung (asd, vsd, pda, pfo, stent hep eo) de lam bang chon co o phan b–g va phu luc.", "s": "Nhóm Gồm Đường vào Sheath TM và ĐM đùi các cỡ Ống thông Multipurpose, pigtail, Judkins phải, ống thông đo áp lực có lỗ bên Dây dẫn Dây ái nư"}, {"i": "B", "t": "B1. Phân loại và sinh lý bệnh", "v": "Thông liên nhĩ (ASD)", "n": "b1. phan loai va sinh ly benh b1. phan loai va sinh ly benh phan nay ap dung cho asd don thuan the ty le dac diem secundum 80% vung ho bau duc; the duy nhat thuong dong bang dung cu primum 15% gan crux; van nhi that bat thuong, ho van (avsd ban phan) sinus venosus tren 5% gan mieng svc; kem tm phoi phai do ve svc/nhi phai sinus venosus duoi <1% gan mieng ivc xoang vanh khong mai <1% mat mot phan hoac toan bo vach giua xoang vanh va nhi trai sinh ly benh shunt trai-phai do that phai gian no tot hon that trai; shunt thuong co y nghia khi lo ≥10 mm. giam do gian that trai hoac tang ap nhi trai (tha, benh mach vanh, benh co tim, benh van) lam tang shunt theo tuoi. giam do gian that phai (hep phoi, pah) hoac benh van ba la lam giam shunt, co the dao shunt gay tim. ton thuong phoi hop: tm phoi do lac cho, svc trai ton tai, hep van dmp, sa van hai la. dien tien thuong khong trieu chung den tuoi truong thanh; da so co trieu chung sau 40 tuoi (giam gang suc, kho tho, hoi hop). benh mach mau phoi nang rat hiem (<5%). rung/cuong nhi tang theo tuoi va ap luc dmp.", "s": "Phần này áp dụng cho ASD đơn thuần Thể Tỷ lệ Đặc điểm Secundum 80% Vùng hố bầu dục; thể duy nhất thường đóng bằng dụng cụ Primum 15% Gần cru"}, {"i": "p10", "t": "B2. Chỉ định đóng ASD (người lớn)", "v": "Thông liên nhĩ (ASD)", "n": "b2. chi dinh dong asd (nguoi lon) b2. chi dinh dong asd (nguoi lon) tinh huong esc 2020 acc/aha 2025 qua tai the tich that phai, khong pah, khong benh that trai → dong, bat ke trieu chung i b (pvr <3 wu) 1 b-r (qp:qs ≥1,5, gian that phai, pvr ≤2 wu) dung cu la lua chon dau tay cho secundum phu hop i c 1 b-nr nghi thuyen tac nghich thuong (da loai nguyen nhan khac), khong pah, khong benh that trai → dong bat ke kich thuoc iia c 1 c-eo pvr vung xam, qp:qs ≥1,5 iia c (3–5 wu) 2a b-r (>2 den <5 wu) pvr ≥5 wu, ve <5 wu sau dieu tri pah iib c (dong co lo) 2a b-nr (pvr 5–8 wu) dong co lo khi co pah — 2b b-nr pvr 5–8 wu du dang dieu tri pah → dong co lo — 2b b-nr (chua ro loi ich) sinus venosus tren: dong qua da (stent phu) khi kha thi — 2b b-nr nguoi cao tuoi khong dong dung cu duoc: can nhac ky nguy co phau thuat i c — ⚠ khong dong eisenmenger esc 2020 · iii c acc/aha 2025 · 3: harm c-ld ; pvr ≥5 wu du dieu tri pah hoac giam bao hoa khi gang suc esc 2020 · iii c .", "s": "Tình huống ESC 2020 ACC/AHA 2025 Quá tải thể tích thất phải, không PAH, không bệnh thất trái → đóng, bất kể triệu chứng I B (PVR &lt;3 WU) 1"}, {"i": "p11", "t": "B3. Đánh giá trước can thiệp", "v": "Thông liên nhĩ (ASD)", "n": "b3. danh gia truoc can thiep b3. danh gia truoc can thiep sieu am qua thuc quan (tee) truoc dong secundum phai tra loi kich thuoc lo, hinh thai phan vach con lai kich thuoc va chat luong tung go co lo khac khong (nhieu lo, vach sang) tm phoi do ve dung nhi trai ap luc dmp, muc ho ba la sinus venosus thuong can tee de chan doan; cmr/ct tot hon cho sinus venosus duoi. esc 2020 khi nao thong tim do pvr ap luc dmp tam thu uoc tinh >40 mmhg , hoac co dau hieu gian tiep khi khong uoc tinh duoc. esc 2020 bn co pah: lam test gang suc de loai tru giam bao hoa. esc 2020 dau hieu goi y pah tren sieu am tim gian that phai, vach lien that det, gian nhi phai, van toc ho ba la dinh >2,9 m/s , thoi gian tang toc duong ra that phai <105 ms , tapse <18 mm . acc/aha 2025 · bang 13 chi so chinh qua tai the tich that phai phan anh y nghia huyet dong cua asd tot hon ty le shunt. esc 2020 benh that trai test bong co the uoc tinh qua muc ap luc mao mach phoi sau dong va khong cho them thong tin phan tang so voi lvedp luc nghi <15 mmhg. acc/aha 2025", "s": "Siêu âm qua thực quản (TEE) trước đóng secundum phải trả lời Kích thước lỗ, hình thái phần vách còn lại Kích thước và chất lượng từng gờ Có "}, {"i": "p12", "t": "B4. Hình thái phù hợp đóng bằng dụng cụ", "v": "Thông liên nhĩ (ASD)", "n": "b4. hinh thai phu hop dong bang dung cu b4. hinh thai phu hop dong bang dung cu tieu chuan · esc 2020 secundum co duong kinh cang bong ≤38 mm va go ≥5 mm o moi phia tru phia dmc . khoang 80% bn secundum dat tieu chuan nay. go dong mach chu (truoc-tren) khong phai vach lien nhi that ma la nep thanh nhi sat sau goc dmc, von mong, ngan. lo lon thuong lan ve phia truoc-tren nen go nay mat dau tien. thuc hanh thieu go dmc don thuan khong phai chong chi dinh theo esc 2020. nhung 89% ca erosion trong so dang ky amplatzer co thieu go dmc. amin 2004 go svc va go tm phoi phai tren (rupv) thu tu tu truoc ra sau: svc → dmp phai bat cheo → rupv. go svc do o mat cat bicaval; go rupv nam sau go svc. thuc hanh thieu go svc: truoc het loai tru sinus venosus (lo sat mieng svc, khong co go that, rupv do lac cho). doppler mau xac nhan rupv do ve nhi trai . thuc hanh ⚠ khong phu hop dung cu thong thuong primum, xoang vanh khong mai, sinus venosus (tru stent phu o trung tam co kinh nghiem, acc/aha 2025 2b), lo >38 mm cang bong. cho doi chieu nguon tan suat thieu go dmc trong asd secundum va tan suat thieu go svc: chua co so lieu kiem chung.", "s": "Tiêu chuẩn · ESC 2020 Secundum có đường kính căng bóng ≤38 mm và gờ ≥5 mm ở mọi phía trừ phía ĐMC . Khoảng 80% BN secundum đạt tiêu chuẩn nà"}, {"i": "p13", "t": "B5. Đo cỡ lỗ và chọn dụng cụ", "v": "Thông liên nhĩ (ASD)", "n": "b5. do co lo va chon dung cu b5. do co lo va chon dung cu do co do duong kinh tren tee o nhieu mat cat (0°, 45°, 90°) va 3d neu co. thuc hanh do bang bong theo ky thuat dung dong (stop-flow) tren doppler mau. thuc hanh khong cang bong qua muc khi do. amin 2004 ⚠ tranh dung cu qua co trong cac ca erosion, ty le co dung cu / duong kinh lo chua cang lon hon ro so voi nhom thu nghiem fda. amin 2004 nguy co cao hon khi thieu go dmc hoac go tren. chon dung cu cho doi chieu nguon bang chon co theo tung loai dung cu khoa dang dung (co so voi duong kinh stop-flow, co sheath, co dia): cho danh sach dung cu va huong dan nha san xuat. nhieu lo, vach sang cho doi chieu nguon cach xu tri nhieu lo / vach sang (mot dung cu trung tam hay nhieu dung cu): se tra y van.", "s": "Đo cỡ Đo đường kính trên TEE ở nhiều mặt cắt (0°, 45°, 90°) và 3D nếu có. thực hành Đo bằng bóng theo kỹ thuật dừng dòng (stop-flow) trên Do"}, {"i": "p14", "t": "B6. Kỹ thuật thả dụng cụ", "v": "Thông liên nhĩ (ASD)", "n": "b6. ky thuat tha dung cu b6. ky thuat tha dung cu cac buoc chung 1 dat day cung vao tm phoi tren trai, dua sheath tha qua lo vao nhi trai. 2 mo dia trai giua nhi trai, keo ve sat vach; mo phan eo va dia phai. 3 kiem tra tren tee/ice: hai dia om vach o moi mat cat, khong kep van hai la, khong can tro tm phoi, svc, ivc, xoang vanh. 4 test keo-day (minnesota wiggle): dung cu on dinh, khong truot. 5 doppler mau: shunt ton luu; sau do moi cat day. cac buoc tren la thuc hanh pho bien. thuc hanh thieu mot phan go svc mo dia trai du roi keo nhe ve vach de phan tren cua dia om vach, tranh dia nghieng; quan sat tren mat cat bicaval. thuc hanh truoc khi cat day: doppler svc va rupv tim can tro, dia co cham goc dmc/mai nhi khong. thuc hanh ⚠ thu hoi, doi co hoac loai dia nghieng hoac sa qua lo; can tro svc, rupv; shunt ton luu dang ke; dia ti len mai nhi/goc dmc khi thieu go dmc. that bai lap lai: can nhac phau thuat. cho doi chieu nguon nguong van toc doppler coi la can tro svc/rupv: chua co nguon.", "s": "Các bước chung 1 Đặt dây cứng vào TM phổi trên trái, đưa sheath thả qua lỗ vào nhĩ trái. 2 Mở đĩa trái giữa nhĩ trái, kéo về sát vách; mở ph"}, {"i": "p15", "t": "B7. Biến chứng sau đóng ASD", "v": "Thông liên nhĩ (ASD)", "n": "b7. bien chung sau dong asd b7. bien chung sau dong asd bien chung tan suat nguon bien chung nang noi chung ≤1% esc 2020 troi dung cu 0,7% (80% trong 24 gio dau) pilati 2026, 13.155 ca erosion 0,13% (tre em 0,19%, nguoi lon 0,09%) pilati 2026 erosion (amplatzer) 0,1% tai my; uoc tinh 0,1–0,3%; 1–3/1000 amin 2004; crawford 2012; thomson 2015 loan nhip nhi som thuong thoang qua esc 2020 erosion moi ca trong so dang ky amplatzer xay ra o vom nhi, gan goc dmc; phan lon xay ra som, hiem sau 1 nam. amin 2004 thomson 2015 yeu to nguy co thuong duoc neu: thieu go dmc/go tren, dung cu qua co; chua co bang chung thong nhat ve yeu to nguy co doc lap. crawford 2012 ⚠ theo doi tran dich mang tim luong it sau 24 gio: theo doi sat hon. amin 2004 dan bn quay lai ngay khi dau nguc, kho tho, ngat. erosion co ty le tu vong dang ke. xu tri troi dung cu, tran dich/ep tim: xem phan h.", "s": "Biến chứng Tần suất Nguồn Biến chứng nặng nói chung ≤1% ESC 2020 Trôi dụng cụ 0,7% (80% trong 24 giờ đầu) Pilati 2026, 13.155 ca Erosion 0,1"}, {"i": "p16", "t": "B8. Sau thủ thuật và theo dõi", "v": "Thông liên nhĩ (ASD)", "n": "b8. sau thu thuat va theo doi b8. sau thu thuat va theo doi thuoc khang tieu cau it nhat 6 thang: aspirin toi thieu 75 mg uong 1 lan/ngay (nguoi lon). esc 2020 du phong viem noi tam mac 6 thang sau dong bang dung cu. esc 2020 lich theo doi sau dong dung cu: theo doi deu trong 2 nam dau, sau do moi 3–5 nam tuy ket qua. esc 2020 moi lan kham: shunt ton luu, kich thuoc va chuc nang that phai, ho ba la, ap luc dmp (sieu am); loan nhip (hoi benh, ecg, holter khi can). esc 2020 acc/aha 2025 (thang) giai doan a b c d kham chuyen khoa achd 36–60 12–24 6–12 3–6 ecg 36–60 12–24 12 12 sieu am tim qua thanh nguc 36–60 12–24 12 12 giai doan a–d theo phan loai sinh ly achd cua acc/aha 2025 (muc 2.2). luu y dong asd sau 40 tuoi: roi loan nhip nhi gap toi 40–60%. dung cu co the can tro duong vao nhi trai khi can can thiep dien sinh ly sau nay. esc 2020", "s": "Thuốc Kháng tiểu cầu ít nhất 6 tháng: aspirin tối thiểu 75 mg uống 1 lần/ngày (người lớn). ESC 2020 Dự phòng viêm nội tâm mạc 6 tháng sau đó"}, {"i": "C", "t": "C1. Phân loại và diễn tiến", "v": "Thông liên thất (VSD)", "n": "c1. phan loai va dien tien c1. phan loai va dien tien the ty le dac diem lien quan can thiep quanh mang 80% sat van ba la va van dmc; hay co \"phinh vach mang\" (mo la vach van ba la) lam lo nho lai hoac tu dong co (be) 15–20% bao quanh hoan toan boi co; hay nhieu lo; hay tu dong pheu / duoi van dm 5% duoi van ban nguyet; sa la vanh phai → ho chu tien trien, phinh xoang valsalva buong nhan (kieu avsd) — ngay duoi van nhi that; hay gap o hoi chung down van de xuat hien theo tuoi that phai hai buong (dcrv), chu yeu o vsd quanh mang. sa la van dmc, ho chu tien trien (vsd pheu, it hon o quanh mang). block nhi that hoan toan (hiem hien nay, chu yeu sau phau thuat thoi truoc), roi loan chuc nang that trai muon, viem noi tam mac. thuc te o nguoi lon bn can dong vsd khi truong thanh it gap: phan lon hoac la lo nho shunt khong dang ke, hoac da co tang ap phoi. esc 2020", "s": "Thể Tỷ lệ Đặc điểm liên quan can thiệp Quanh màng 80% Sát van ba lá và van ĐMC; hay có \"phình vách màng\" (mô lá vách van ba lá) làm lỗ nhỏ l"}, {"i": "p18", "t": "C2. Chỉ định đóng VSD (người lớn)", "v": "Thông liên thất (VSD)", "n": "c2. chi dinh dong vsd (nguoi lon) c2. chi dinh dong vsd (nguoi lon) tinh huong esc 2020 acc/aha 2025 qua tai the tich that trai, khong pah → dong, bat ke trieu chung i c (pvr <3 wu) 1 b-nr (qp:qs ≥1,5, that trai gian dang ke/tien trien, pvr ≤2 wu) pvr vung xam, con shunt dang ke iia c (3–5 wu, qp:qs >1,5) 2a c-ld (>2 den <5 wu, qp:qs ≥1,5) pvr cao, con shunt dang ke iib c (≥5 wu, trung tam chuyen sau) 2b c-ld (5–8 wu, khong giam oxy mau, pvr ve <5 wu khi dieu tri pah) sa la van dmc gay ho chu tien trien iia c (phau thuat) 2a c-ld (vsd pheu/quanh mang, ho chu ≥ vua tien trien) viem noi tam mac iia c (tai phat nhieu lan, shunt khong dang ke) 2b c-ld (moi xay ra) vsd quanh mang: loai tru tac nghen duong ra that phai, dcrv truoc khi sua — 1 b-nr ⚠ khong dong eisenmenger; pah nang (pvr ≥5 wu) giam bao hoa khi gang suc. esc 2020 · iii c qp:qs <1,5 va khong chi dinh khac. acc/aha 2025 · 3: no benefit b-nr eisenmenger. acc/aha 2025 · 3: harm b-nr lo khong han che voi pvr >10 wu: phau thuat co tu vong rat cao. du phong viem noi tam mac khong phai chi dinh dong vsd o bn chua tung bi viem noi tam mac. acc/aha 2025", "s": "Tình huống ESC 2020 ACC/AHA 2025 Quá tải thể tích thất trái, không PAH → đóng, bất kể triệu chứng I C (PVR &lt;3 WU) 1 B-NR (Qp:Qs ≥1,5, thấ"}, {"i": "p19", "t": "C3. Đánh giá trước can thiệp", "v": "Thông liên thất (VSD)", "n": "c3. danh gia truoc can thiep c3. danh gia truoc can thiep sieu am tim phai tra loi vi tri, so luong, kich thuoc lo muc qua tai the tich that trai; ap luc dmp uoc tinh sa la vanh phai hoac la khong vanh, ho chu (nhat la vsd pheu va quanh mang cao) loai tru dcrv, phinh xoang valsalva esc 2020 cmr khi sieu am chua du, nhat la de danh gia qua tai that trai va dinh luong shunt. thong tim ap luc dmp tam thu uoc tinh >40 mmhg hoac co dau hieu gian tiep → thong tim do pvr. esc 2020 bn co pah: test gang suc de loai tru giam bao hoa. esc 2020 vai tro cua test phan ung mach phoi cap con tranh cai. acc/aha 2025 phan loai huyet dong · acc/aha 2025 loai dac diem han che ap luc va the tich chenh ap that trai–that phai >64 mmhg, shunt nho han che ap luc, khong han che the tich qp:qs ≥1,5 nhung <2; co the co pah, gian that trai lo lon khong han che khong co tac nghen duong ra that phai: thuong da thanh eisenmenger o nguoi lon", "s": "Siêu âm tim phải trả lời Vị trí, số lượng, kích thước lỗ Mức quá tải thể tích thất trái; áp lực ĐMP ước tính Sa lá vành phải hoặc lá không v"}, {"i": "p20", "t": "C4. Đóng qua da hay phẫu thuật", "v": "Thông liên thất (VSD)", "n": "c4. dong qua da hay phau thuat c4. dong qua da hay phau thuat phau thuat: tu vong 1–2%, ket qua lau dai tot. esc 2020 dong qua da la lua chon thay the, nhat la: vsd ton luu sau mo, vsd kho tiep can bang phau thuat, vsd co o giua vach. esc 2020 vsd quanh mang: kha thi, nhung nguy co block nhi that hoan toan, ket mo van ba la gay ho ba la, ho chu (ghi nhan o tre em) o nguoi lon con chua ro. esc 2020 dong qua da o nhom bn chon loc: nguy co va ty le thanh cong tuong duong phau thuat voi da so vsd co va mot so vsd quanh mang neu khong co nguy co anh huong van dmc. acc/aha 2025 so lieu dong vsd quanh mang bang dung cu ket cuc santhanam 2018 · 54 nc, 6.762 bn tha dung cu thanh cong 97,8% shunt ton luu 15,9% roi loan nhip 10,3% ton thuong van 4,1% block nhi that hoan toan 1,1% (ktc 95% 0,5–1,9) tre em, so voi phau thuat: thanh cong va block nhi that hoan toan tuong duong; it shunt ton luu, it truyen mau, nam vien ngan hon. el-kadeem 2019", "s": "Phẫu thuật: tử vong 1–2%, kết quả lâu dài tốt. ESC 2020 Đóng qua da là lựa chọn thay thế, nhất là: VSD tồn lưu sau mổ, VSD khó tiếp cận bằng"}, {"i": "p21", "t": "C5. Kỹ thuật đóng VSD", "v": "Thông liên thất (VSD)", "n": "c5. ky thuat dong vsd c5. ky thuat dong vsd nguyen tac chung chup that trai o goc nghieng thay ro vach lien that de do lo va danh gia phinh vach mang. thuc hanh tao vong day dong-tinh mach (av loop) qua lo khi dua sheath tu phia tm (thuong dung voi vsd quanh mang va nhieu vsd co). thuc hanh truoc khi cat day: kiem tra ho chu moi, ho ba la moi, shunt ton luu, nhip tim. thuc hanh ⚠ dung, thu hoi dung cu ho chu moi hoac tang; block nhi that moi trong luc tha; ket bo may van ba la. cho doi chieu nguon chi tiet ky thuat theo tung the (quanh mang, co, ton luu sau mo), chon duong xuoi/nguoc dong, quy tac chon co theo tung dung cu: cho danh sach dung cu cua khoa va dong thuan chuyen gia de trich nguon.", "s": "Nguyên tắc chung Chụp thất trái ở góc nghiêng thấy rõ vách liên thất để đo lỗ và đánh giá phình vách màng. thực hành Tạo vòng dây động-tĩnh "}, {"i": "p22", "t": "C6. Biến chứng và theo dõi", "v": "Thông liên thất (VSD)", "n": "c6. bien chung va theo doi c6. bien chung va theo doi roi loan dan truyen bn xuat hien block hai bo hoac block ba bo thoang qua sau dong vsd co nguy co block nhi that hoan toan ve sau. esc 2020 dung cu da nang konar-mfo (19 nc, 839 bn): block nhi that hoan toan khi theo doi 2,3%; troi dung cu 4,1%; ho chu moi 4,4%; ho ba la moi 3,7%. kabadayı 2025 lich theo doi · esc 2020 tinh huong tan suat sau dong bang dung cu deu trong 2 nam dau, sau do moi 2–5 nam sau phau thuat, khong ton luu moi 5 nam vsd nho (tu nhien hoac ton luu), that trai va ap luc dmp binh thuong moi 3–5 nam ton luu hon muc nho, benh van, suy that trai hoac pah hang nam, tai trung tam achd moi lan kham: ho chu, ho ba la, shunt ton luu, chuc nang that trai, ap luc dmp, dcrv (sieu am); ecg tim roi loan dan truyen. esc 2020 cho doi chieu nguon phac do khang tieu cau va du phong viem noi tam mac sau dong vsd bang dung cu.", "s": "Rối loạn dẫn truyền BN xuất hiện block hai bó hoặc block ba bó thoáng qua sau đóng VSD có nguy cơ block nhĩ thất hoàn toàn về sau. ESC 2020 "}, {"i": "D", "t": "D1. Bệnh cảnh ở người lớn", "v": "Còn ống động mạch (PDA)", "n": "d1. benh canh o nguoi lon d1. benh canh o nguoi lon ong noi doan gan dmp trai voi dmc xuong, ngay sau cho xuat phat dm duoi don trai. o nguoi lon thuong la ton thuong don doc. esc 2020 benh canh huyet dong bieu hien ong nho that trai binh thuong, ap luc dmp binh thuong thuong khong trieu chung vua, uu the qua tai the tich nhi trai, that trai gian; chuc nang binh thuong hoac giam co the suy tim trai vua, uu the pah that phai qua tai ap luc co the suy tim phai lon eisenmenger tim chenh lech: chi duoi tim, doi khi ca tay trai phinh ong dong mach la bien chung rat hiem. am thoi lien tuc mat di khi da thanh eisenmenger. esc 2020 nho shunt do vao dmc sau cho xuat phat cac dm cap mau cho tay: luon do spo₂ o ca hai tay va chan . acc/aha 2025 cho doi chieu nguon phan loai hinh thai chup mach cua krichenko (1989) [10]: cac the a–e (hinh non, cua so, ong, phuc tap, dai) va y nghia voi chon dung cu; dang doi chieu toan van truoc khi dua bang chi tiet.", "s": "Ống nối đoạn gần ĐMP trái với ĐMC xuống, ngay sau chỗ xuất phát ĐM dưới đòn trái. Ở người lớn thường là tổn thương đơn độc. ESC 2020 Bệnh cả"}, {"i": "p24", "t": "D2. Chỉ định đóng ống động mạch (người lớn)", "v": "Còn ống động mạch (PDA)", "n": "d2. chi dinh dong ong dong mach (nguoi lon) d2. chi dinh dong ong dong mach (nguoi lon) tinh huong esc 2020 acc/aha 2025 qua tai the tich that trai, khong pah → dong, bat ke trieu chung i c (pvr <3 wu neu co dau hieu tang ap) 1 c-ld (tim trai gian, shunt trai–phai, pvr ≤2 wu) pvr vung xam iia c (3–5 wu, qp:qs >1,5) 2a c-ld (>2 den <5 wu) pvr cao iib c (≥5 wu, qp:qs >1,5, trung tam chuyen sau) 2b c-eo (5–8 wu, pvr ve <5 wu khi dieu tri pah) phuong phap i c: dung cu la lua chon hang dau khi phu hop ky thuat qua da, nguy co thap, uu tien hon phau thuat ⚠ khong dong eisenmenger; giam bao hoa chi duoi khi gang suc (theo kinh nghiem: spo₂ <90%). esc 2020 · iii c khong trieu chung, nhi trai va that trai khong gian, chua tung viem noi mac dm. acc/aha 2025 · 3: no benefit c-eo eisenmenger hoac pvr >10 wu. acc/aha 2025 · 3: harm c-ld da tung viem noi mac dm do ong dong mach: co the can nhac dong de giam tai phat. pvr >8 wu: dong co the lam duoc nhung ap luc dmp giam it hon. acc/aha 2025", "s": "Tình huống ESC 2020 ACC/AHA 2025 Quá tải thể tích thất trái, không PAH → đóng, bất kể triệu chứng I C (PVR &lt;3 WU nếu có dấu hiệu tăng áp)"}, {"i": "p25", "t": "D3. Đánh giá trước can thiệp", "v": "Còn ống động mạch (PDA)", "n": "d3. danh gia truoc can thiep d3. danh gia truoc can thiep spo₂ o chan va ca hai tay acc/aha 2025 sieu am: chan doan, muc qua tai that trai, ap luc dmp, kich thuoc dmp, that phai cmr som: qp:qs, the tich va chuc nang that trai, giai phau ong. dong truoc khi that trai gian dang ke co the giam roi loan chuc nang that trai sau dong. acc/aha 2025 · 1 c-eo ct khi khong lam duoc cmr, nhat la can ro giai phau ong va quai dmc pah: test gang suc de loai tru giam bao hoa chi duoi esc 2020 thong tim chi dinh khi ap luc dmp tam thu uoc tinh >40 mmhg hoac co dau hieu gian tiep. bat buoc do bao hoa o ca dmp phai va trai . esc 2020 pah theo acc/aha 2025: pvr ≥2 wu, mpap ≥20 mmhg, pcwp ≤15 mmhg. bao hoa dmp phu thuoc cho ong do vao va vi tri catheter: nen do lai sau khi tam bit ong de tinh pvr chinh xac. acc/aha 2025 test bit ong bang bong acc/aha 2025 · 2a c-ld o bn co pah. chua co tieu chuan thong nhat; cac nghien cuu hoan dong khi trong luc bit: xuat hien trieu chung , ap luc dmp tang , hoac ap luc dmc giam .", "s": "SpO₂ ở chân và cả hai tay ACC/AHA 2025 Siêu âm: chẩn đoán, mức quá tải thất trái, áp lực ĐMP, kích thước ĐMP, thất phải CMR sớm: Qp:Qs, thể "}, {"i": "p26", "t": "D4. Kỹ thuật và trẻ sinh non", "v": "Còn ống động mạch (PDA)", "n": "d4. ky thuat va tre sinh non d4. ky thuat va tre sinh non dong bang dung cu la lua chon hang dau, ke ca khi co ton thuong khac can mo; thanh cong o dai da so nguoi lon, ty le bien chung rat thap. esc 2020 ong voi hoa o nguoi lon gay kho cho phau thuat. phau thuat danh cho ong qua lon hoac giai phau khong phu hop (phinh ong). esc 2020 chup dmc xuong o goc nghieng thay ro ong (thuong nghieng trai 90° hoac nghieng phai) de do dau dmc, dau dmp, chieu dai. thuc hanh sau tha: chup kiem tra shunt ton luu, hep dmp trai, loi dung cu vao dmc. thuc hanh cho doi chieu nguon quy tac chon co theo tung loai dung cu (du, coil, dung cu mem cho tre nho): cho danh sach dung cu cua khoa va to huong dan nha san xuat. tre sinh non, nhu nhi ≤1,5 kg dong qua catheter · bischoff 2021 (tong quan he thong) thanh cong ky thuat 96% bien co bat loi / bien co nang 27% / 8% tu vong lien quan thu thuat 2% (4/5 ca o tre <0,8 kg) dieu tri noi som hoac rat som ong dong mach co y nghia huyet dong hau nhu khong thay doi tu vong; ibuprofen rat som co the tang tu vong o tre cuc non. cochrane 2025", "s": "Đóng bằng dụng cụ là lựa chọn hàng đầu, kể cả khi có tổn thương khác cần mổ; thành công ở đại đa số người lớn, tỷ lệ biến chứng rất thấp. ES"}, {"i": "p27", "t": "D5. Theo dõi sau đóng", "v": "Còn ống động mạch (PDA)", "n": "d5. theo doi sau dong d5. theo doi sau dong sieu am moi lan: kich thuoc va chuc nang that trai, ap luc dmp, shunt ton luu, ton thuong di kem. esc 2020 esc 2020 lich khong ton luu, that trai va ap luc dmp binh thuong khong can theo doi dinh ky sau 6 thang roi loan chuc nang that trai hoac pah ton luu moi 1–3 nam tuy muc do, tai trung tam achd acc/aha 2025 · bang 18 (thang) a b c d kham bac si achd 36–60 12–60 6–12 3–6 ecg 36–60 12–60 12 12 sieu am tim qua thanh nguc 36–60 12–60 12 12 a, b, c, d: giai doan sinh ly theo acc/aha. giai doan a da dong tu nho, khong ton luu, buong tim khong gian: co the ngung theo doi tim mach hoac kham khi can. sinh hoat · esc 2020 khong ph: khong han che the thao; thai ky khong tang nguy co dang ke. pah: chi the thao cuong do thap; ph tien mao mach: khuyen khong mang thai. du phong viem noi tam mac chi cho nhom nguy co cao. cho doi chieu nguon khang tieu cau sau dong ong dong mach bang dung cu.", "s": "Siêu âm mỗi lần: kích thước và chức năng thất trái, áp lực ĐMP, shunt tồn lưu, tổn thương đi kèm. ESC 2020 ESC 2020 Lịch Không tồn lưu, thất"}, {"i": "E", "t": "E1. Đột quỵ liên quan PFO: chọn bệnh nhân", "v": "Lỗ bầu dục (PFO)", "n": "e1. dot quy lien quan pfo: chon benh nhan e1. dot quy lien quan pfo: chon benh nhan pfo gap o khoang 25% nguoi lon, da so lanh tinh. dot quy lien quan pfo : nhoi mau nao the vo, chat trang lon hoac vong mac, co pfo va khong tim thay nguyen nhan kha di khac. scai 2022 truoc khi dong hoi chan tim mach va than kinh; loai tru cac nguyen nhan dot quy khac (rung nhi, xo vua, nguon huyet khoi tu tim, boc tach dm, tang dong). scai 2022 tinh huong da co dot quy lien quan pfo · scai 2022 khuyen cao 18–60 tuoi → dong pfo thay vi chi khang tieu cau manh , chung cu vua ≥60 tuoi → dong pfo thay vi khang tieu cau lau dai co dieu kien, rat thap 18–60 tuoi, khong co chi dinh khang dong khac → dong + khang tieu cau thay vi khang dong don thuan co dieu kien, thap tang dong, dvt hoac pe can khang dong suot doi → dong + khang dong suot doi co dieu kien, rat thap co tien su rung nhi → khong dong thuong quy co dieu kien, rat thap thoi gian tu dot quy da lau khong khuyen cao (thieu du lieu) khuyen cao 18–60 tuoi khong phu thuoc giai phau (phinh vach lien nhi, co shunt). rope ≥7 co the nhan dien bn duoc loi nhieu hon. scai 2022", "s": "PFO gặp ở khoảng 25% người lớn, đa số lành tính. Đột quỵ liên quan PFO : nhồi máu não thể vỏ, chất trắng lớn hoặc võng mạc, có PFO và không "}, {"i": "p29", "t": "E2. Lợi ích, nguy cơ và chỉ định ngoài đột quỵ", "v": "Lỗ bầu dục (PFO)", "n": "e2. loi ich, nguy co va chi dinh ngoai dot quy e2. loi ich, nguy co va chi dinh ngoai dot quy tu cac rct · scai 2022 dot quy tai phat: rr 0,26 (ktc 95% 0,12–0,58) khi dong pfo so voi khang tieu cau. rung nhi: rr 7,33 (2,41–22,25); 86% xay ra trong 45 ngay dau. bien co lien quan dung cu/thu thuat 4,5%. phan loai pascal · scope 2026 (6 rct, 3.740 bn) pascal dot quy tai phat 5 nam rung nhi muon tang probable (37%) −2,5% +1,3% possible (48%) −3,4% +1,1% unlikely (15%) +0,4% (khong giam) +4,6% khoang 4/5 bn (probable, possible) co loi rong; 1/5 (unlikely) co hai rong khi dong. saver 2026 khong co dot quy lien quan pfo · scai 2022 tinh huong khuyen cao (co dieu kien) hoi chung platypnea-orthodeoxia, da loai nguyen nhan thieu oxy khac dong thuyen tac he thong, da loai nguon khac dong migraine; tho lan bi dci; tang dong; phinh vach lien nhi; tia; dvt khong dong thuong quy", "s": "Từ các RCT · SCAI 2022 Đột quỵ tái phát: RR 0,26 (KTC 95% 0,12–0,58) khi đóng PFO so với kháng tiểu cầu. Rung nhĩ: RR 7,33 (2,41–22,25); 86%"}, {"i": "p30", "t": "E3. Đánh giá và kỹ thuật đóng PFO", "v": "Lỗ bầu dục (PFO)", "n": "e3. danh gia va ky thuat dong pfo e3. danh gia va ky thuat dong pfo sieu am can am (bot) luc nghi va valsalva: xac dinh shunt phai–trai thuc hanh tee: chieu dai duong ham, phinh vach lien nhi, go, mang chiari/van eustachi, loai tru asd kem thuc hanh holter ecg tim rung nhi truoc khi ket luan dot quy lien quan pfo thuc hanh di qua duong ham tu tm dui phai; dung cu chon theo giai phau (duong ham dai, vach day, phinh vach). thuc hanh kiem tra vi tri bang sieu am (tee hoac ice) va chup truoc khi tha. thuc hanh cho doi chieu nguon chon co dung cu pfo, duong ham dai/cung, phac do khang tieu cau sau dong (loai thuoc, thoi gian) theo cac rct va dong thuan chau au 2019 [15]: dang doi chieu toan van. can danh sach dung cu pfo khoa dang dung. ⚠ sau dong rung nhi moi thuong xuat hien som (phan lon trong 45 ngay): dan bn bao khi hoi hop. scai 2022", "s": "Siêu âm cản âm (bọt) lúc nghỉ và Valsalva: xác định shunt phải–trái thực hành TEE: chiều dài đường hầm, phình vách liên nhĩ, gờ, mạng Chiari"}, {"i": "F", "t": "F1. Hẹp đường ra thất phải: phân loại và mức độ", "v": "Nong van động mạch phổi", "n": "f1. hep duong ra that phai: phan loai va muc do f1. hep duong ra that phai: phan loai va muc do muc dac diem · esc 2020 duoi pheu (dcrv) hay kem vsd; hep tien trien theo thoi gian pheu kem vsd, tu chung fallot, hoac phi dai phan ung sau hep van; tac nghen dong van thuong don doc. da so van hinh vom, lo trung tam hep, goc van con di dong. van loan san (la day, kem di dong) 15–20%, hay gap trong hoi chung noonan. co the voi hoa muon tren van, nhanh dmp hiem don doc; williams-beuren, noonan, rubella bam sinh, alagille. hep duong kinh ≥50% thuong co y nghia muc do hep van dmp muc do chenh ap dinh (van toc dinh) nhe <36 mmhg (<3 m/s) vua 36–64 mmhg (3–4 m/s) nang >64 mmhg (>4 m/s); chenh ap trung binh >35–40 mmhg ⚠ doppler de sai hep dai hoac nhieu tang noi tiep: bernoulli danh gia qua cao , nen uoc ap luc that phai bang pho ho ba la. chuc nang that phai giam (luu luong thap): chenh ap danh gia thap . esc 2020 hep nhe chua can thiep o nguoi lon thuong khong tien trien; hep vua co the tien trien do voi hoa hoac phi dai duoi van. esc 2020", "s": "Mức Đặc điểm · ESC 2020 Dưới phễu (DCRV) Hay kèm VSD; hẹp tiến triển theo thời gian Phễu Kèm VSD, tứ chứng Fallot, hoặc phì đại phản ứng sau"}, {"i": "p32", "t": "F2. Chỉ định can thiệp", "v": "Nong van động mạch phổi", "n": "f2. chi dinh can thiep f2. chi dinh can thiep tinh huong esc 2020 acc/aha 2025 hep van, giai phau phu hop → nong van bang bong la lua chon hang dau i c 1 b-nr (co trieu chung, hep vua–nang) hep nang (chenh ap dinh >64 mmhg), khong can thay van → can thiep bat ke trieu chung i c 2a c-eo (khong trieu chung, hep nang) chenh ap <64 mmhg kem: trieu chung do hep, chuc nang that phai giam hoac ho ba la ≥ vua tien trien, shunt phai–trai qua asd/vsd iia c 1 c-ld (khong trieu chung, hep vua–nang kem ho ba la ≥ vua hoac bat ky roi loan chuc nang that phai) khong nong duoc hoac nong kem → thay van i c neu nang co trieu chung; khong trieu chung khi giam gang suc, that phai xau di/ho ba la ≥ vua, rvsp >80 mmhg, shunt phai–trai 1 b-nr (co trieu chung) hep nhanh dmp ngoai vi: hep >50% duong kinh va rvsp >50 mmhg va/hoac giam tuoi mau phoi → can thiep qua catheter iia c — chon phau thuat thay vi nong · esc 2020 hep duoi pheu hoac pheu, vong van thieu san, van loan san. ton thuong kem can mo: ho phoi nang, ho ba la nang. dmp gian to rat it khi vo (mach ap luc thap, dan hoi tot), thuong khong can can thiep. esc 2020", "s": "Tình huống ESC 2020 ACC/AHA 2025 Hẹp van, giải phẫu phù hợp → nong van bằng bóng là lựa chọn hàng đầu I C 1 B-NR (có triệu chứng, hẹp vừa–nặ"}, {"i": "p33", "t": "F3. Kỹ thuật, kết quả và theo dõi", "v": "Nong van động mạch phổi", "n": "f3. ky thuat, ket qua va theo doi f3. ky thuat, ket qua va theo doi do vong van dmp tren phim chup that phai (nghieng va thang); do ap luc that phai va chenh ap qua van truoc va sau nong. thuc hanh mot bong hoac hai bong; chuoi jarrar 1999 dung ty le bong/vong van 1,4 ± 0,38 (1–1,8). jarrar 1999 tang chenh ap pheu ngay sau nong (phi dai phan ung) thuong tu het khi theo doi. jarrar 1999 cho doi chieu nguon ty le bong/vong van khuyen cao, xu tri \"that phai tu sat\" sau nong (dich, chen beta), lieu heparin: dang tra dong thuan aha/scai ve can thiep nhi khoa. ket qua o nguoi lon so lieu kaul 1993, n=40, 18–56 tuoi chenh ap dinh 107 → 37 mmhg; theo doi 31 mmhg jarrar 1999, n=62, theo doi 1–10 nam tai hep 4,8%, hay gap o van loan san; ho phoi nhe–vua 39% galian-gay 2020, n=158 da sua (mo hoac nong), theo doi trung vi 27 nam tai can thiep 38,6%, chu yeu thay van dmp (17,7%); tuoi luc sua va tim truoc sua du bao bien chung theo doi suot doi, sieu am dinh ky; da so kham moi nam. hep nhe hoac ton luu nhe: moi 5 nam. ho phoi ton luu co the can can thiep lai khi co trieu chung hoac that phai gian/giam chuc nang. esc 2020 acc/aha 2025 · bang 28 (thang) a b c d kham bac si achd 36–60 24 6–12 3–6 ecg; sieu am tim 36–60 24 12 12", "s": "Đo vòng van ĐMP trên phim chụp thất phải (nghiêng và thẳng); đo áp lực thất phải và chênh áp qua van trước và sau nong. thực hành Một bóng h"}, {"i": "G", "t": "G1. Bệnh cảnh và tổn thương kèm", "v": "Hẹp eo động mạch chủ", "n": "g1. benh canh va ton thuong kem g1. benh canh va ton thuong kem hep eo la mot phan cua benh ly dong mach toan the . hep khu tru hoac doan dai thieu san (quai), thuong o cho ong dong mach do vao. esc 2020 ton thuong kem · esc 2020 tan suat van dmc hai manh den 85% dm duoi don phai xuat phat bat thuong 4–5% phinh mach nao den 10% khac phinh dmc len, hep duoi/tren van dmc, hep (tren) van hai la, phuc hop shone; hoi chung turner, williams-beuren dien tien song lau dai rat tot den 60 tuoi neu qua tuoi vi thanh nien, nhung benh tat lau dai thuong gap, chu yeu do bien chung dmc va tang huyet ap keo dai. esc 2020 bien chung: suy tim trai, xuat huyet nao, viem noi tam mac, vo/boc tach dmc, benh dmv va mach nao som. tai cau truc that trai → suy tim chu yeu ef bao ton, ph, rung nhi. acc/aha 2025 nguoi lon thuong duoc phat hien khi tim nguyen nhan tang huyet ap (khang tri).", "s": "Hẹp eo là một phần của bệnh lý động mạch toàn thể . Hẹp khu trú hoặc đoạn dài thiểu sản (quai), thường ở chỗ ống động mạch đổ vào. ESC 2020 "}, {"i": "p35", "t": "G2. Đánh giá mức độ hẹp", "v": "Hẹp eo động mạch chủ", "n": "g2. danh gia muc do hep g2. danh gia muc do hep xet nghiem goi y hep co y nghia · acc/aha 2025 bang 25 chenh ha tam thu tay–chan >20 mmhg doppler: chenh ap trung binh; mig hieu chinh >20 mmhg pho doppler duoi tam truong o dmc xuong; dong xuoi tam truong o dmc bung thong tim: chenh ap dinh–dinh >20 mmhg cmr/ct: ty so eo (eo / dmc ngang co hoanh) <0,5–0,7 chup mach tuan hoan bang he ⚠ chenh ap danh gia thap muc hep bang he nhieu, suy chuc nang that trai, hep van dmc nang, gay me toan than. khi do dua vao hinh thai (ty so eo). acc/aha 2025 esc 2020 sau mo hoac dat stent: doppler co the cao gia do dmc kem dan hoi va phuc hoi ap luc. esc 2020 do ha ca 4 chi lan dau, sau do tay phai/chan phai (tru khi dm duoi don phai bat thuong). acc/aha 2025 · 1 b-nr holter ha (tay phai) chan doan tang huyet ap. acc/aha 2025 · 2a b-nr cmr/ct truoc can thiep va theo doi dinh ky sau sua. acc/aha 2025 · 1 b-nr ct uu tien khi da co stent (nhieu anh cmr). tam soat phinh mach nao bang mr/ct. acc/aha 2025 · 2b b-nr", "s": "Xét nghiệm Gợi ý hẹp có ý nghĩa · ACC/AHA 2025 Bảng 25 Chênh HA tâm thu tay–chân &gt;20 mmHg Doppler: chênh áp trung bình; MIG hiệu chỉnh &g"}, {"i": "p36", "t": "G3. Chỉ định can thiệp", "v": "Hẹp eo động mạch chủ", "n": "g3. chi dinh can thiep g3. chi dinh can thiep esc 2020 · hep eo va hep eo tai phat tinh huong class tang ha + chenh ap khong xam lan tang, xac nhan dinh–dinh ≥20 mmhg → sua (uu tien stent neu kha thi) i c tang ha + hep ≥50% so voi dmc ngang co hoanh, du dinh–dinh <20 mmhg → stent iia c ha binh thuong + dinh–dinh ≥20 mmhg → stent iia c ha binh thuong + hep ≥50%, dinh–dinh <20 mmhg → stent iib c chan doan tang huyet ap nen dua holter ha tay phai. acc/aha 2025 hep eo nguyen phat hoac tai phat co y nghia ve giai phau va huyet dong → phau thuat hoac stent qua da de phong roi loan chuc nang that trai khong hoi phuc. acc/aha 2025 · 1 b-nr tang ha nhung hep khong co y nghia huyet dong → dieu tri noi theo gdmt, dich ha tam thu <130 mmhg. acc/aha 2025 · 1 b-nr ty so eo: dong thuan cu <0,5; du lieu gan day goi y <0,7 co loi nhat cho thoai trien phi dai that trai. cung can xu tri hep/ho van dmc (van hai manh); phinh dmc len >50 mm hoac tang nhanh; phinh hoac gia phinh tai cho sua cu; phinh da giac willis co trieu chung hoac lon. esc 2020", "s": "ESC 2020 · hẹp eo và hẹp eo tái phát Tình huống Class Tăng HA + chênh áp không xâm lấn tăng, xác nhận đỉnh–đỉnh ≥20 mmHg → sửa (ưu tiên sten"}, {"i": "p37", "t": "G4. Stent hay phẫu thuật", "v": "Hẹp eo động mạch chủ", "n": "g4. stent hay phau thuat g4. stent hay phau thuat hep eo nguyen phat va tai phat co giai phau phu hop: stent la lua chon dau tay o nhieu trung tam achd. uu tien stent co mang boc vi it bien chung ngan va dai han hon. esc 2020 nong bong don thuan o nguoi lon chi de nong lai dmc da dat stent. stent tu tieu chu yeu cho tre con lon. esc 2020 phau thuat hep eo don gian: nguy co co the <1% nhung tang ro sau 30–40 tuoi. esc 2020 ket qua huyet dong tuc thi tuong duong; stent co xu huong tai can thiep nhieu hon (gay stent, tai hep, phinh) va that trai thoai trien kem hoan toan hon. ca the hoa theo giai phau, nguy co, kinh nghiem. acc/aha 2025 so lieu tu thu nghiem coast (stent cp) nghien cuu ket qua coast, 2 nam (n=105) dat thanh cong 104/105; khong tu vong thu thuat; 6 phinh dmc; 19 lan tai can thiep coast ii, stent co mang (n=158) chenh ap dmc len–xuong 27 → 4 mmhg; che kin ton thuong thanh dmc 92%; bien chung hay gap nhat la ton thuong mach cho choc coast + coast ii, 48–60 thang (n=248) gay stent tich luy 24,4%; tai can thiep 21,3%; phinh dmc 6,3%; dung thuoc ha ap giam 53% → 29% yeu to du bao gay stent muon: <18 tuoi, nam, duong kinh stent ≥12 mm, stent tran. stent co mang giam gay stent nhung khong ngan hoan toan phinh muon. holzer 2021", "s": "Hẹp eo nguyên phát và tái phát có giải phẫu phù hợp: stent là lựa chọn đầu tay ở nhiều trung tâm ACHD. Ưu tiên stent có màng bọc vì ít biến "}, {"i": "p38", "t": "G5. Kỹ thuật đặt stent và theo dõi", "v": "Hẹp eo động mạch chủ", "n": "g5. ky thuat dat stent va theo doi g5. ky thuat dat stent va theo doi do chenh ap dinh–dinh qua cho hep truoc va sau dat stent; chup dmc do duong kinh eo, doan truoc va sau hep, dmc ngang co hoanh. thuc hanh chup lai sau dat tim ton thuong thanh dmc (boc tach, phinh, rach). thuc hanh cho doi chieu nguon chon co bong/stent theo duong kinh tham chieu, nong tung buoc, tao nhip that nhanh khi bung, xu tri vo dmc (bong chen, stent co mang cuu nguy), heparin va khang tieu cau sau dat stent: dang tra dong thuan chuyen gia va to huong dan dung cu. theo doi · esc 2020 moi bn hep eo: kham it nhat moi nam. hinh anh dmc (uu tien cmr) thuong moi 3–5 nam, tuy benh nen. chenh ha tam thu tay–chan ≥20 mmhg → nghi tai hep, can thong tim xac nhan va dieu tri. sua bang mieng va (dacron) de phinh tai cho sua; ong ghep de gia phinh: chup dinh ky. acc/aha 2025 · bang 24 (thang) a b c d kham bac si achd; ecg 24 24 12 6 sieu am tim qua thanh nguc 24 24 12 12 khong phinh, khong hep ton luu: cmr/ct moi 5 nam. tang ha gang suc: ha tam thu dinh gang suc >210 mmhg (nam), >190 mmhg (nu); bn dang dieu tri ha ap: test gang suc moi 5 nam. acc/aha 2025", "s": "Đo chênh áp đỉnh–đỉnh qua chỗ hẹp trước và sau đặt stent; chụp ĐMC đo đường kính eo, đoạn trước và sau hẹp, ĐMC ngang cơ hoành. thực hành Ch"}, {"i": "H", "t": "H1. Bảng nhanh: biến chứng theo thủ thuật", "v": "Xử trí biến chứng chung", "n": "h1. bang nhanh: bien chung theo thu thuat h1. bang nhanh: bien chung theo thu thuat thu thuat bien chung can nho so lieu dong asd troi dung cu 0,7%; 80% trong 24 gio pilati 2026 erosion 0,13% (tre em 0,19%, nguoi lon 0,09%) pilati 2026 dong vsd quanh mang block nhi that hoan toan; ton thuong van 1,1%; 4,1% santhanam 2018 dong pfo rung nhi (phan lon ≤45 ngay) rr 7,33 scai 2022 dong pda o tre ≤1,5 kg bien co nang; tu vong thu thuat 8%; 2% bischoff 2021 stent hep eo gay stent; phinh dmc; ton thuong mach cho choc 24,4% va 6,3% sau 4–5 nam holzer 2021 nong van dmp ho phoi; tai hep (van loan san) 39% nhe–vua; 4,8% jarrar 1999 chuan bi truoc moi ca snare cac co va sheath co lon de thu hoi san trong phong; bo choc dich mang tim; ngoai khoa tim biet lich can thiep. thuc hanh", "s": "Thủ thuật Biến chứng cần nhớ Số liệu Đóng ASD Trôi dụng cụ 0,7%; 80% trong 24 giờ Pilati 2026 Erosion 0,13% (trẻ em 0,19%, người lớn 0,09%) "}, {"i": "p40", "t": "H2. Trôi dụng cụ", "v": "Xử trí biến chứng chung", "n": "h2. troi dung cu h2. troi dung cu asd: 80% xay ra trong 24 gio dau; 29% phai lay bang phau thuat; khong co tu vong du xu tri cach nao. pilati 2026 lay qua da dung cu asd/pfo: da so dung mot snare, gan nhu luon thanh cong; hai dung cu (snare + snare, snare + kim sinh thiet) va snare co ngong cung thanh cong 100% trong cac bao cao. khosravi 2024 thu nghiem tren mo hinh: dung cu asd bat bang mot snare hoac hai snare voi sheath du lon ; dung cu pda thi loai snare va vi tri bat quyet dinh thanh cong. fujii 2023 trinh tu thuc hanh 1 on dinh huyet dong, xac dinh vi tri dung cu (soi, sieu am); dung cu trong that co the gay roi loan nhip, ket van. 2 keo dung cu ve vi tri an toan (dmc xuong, tm chu duoi, dmp) neu duoc. 3 bat vao chot (hub) neu co the de dung cu thu gon vao sheath. 4 khong keo dung cu chua thu gon qua van hoac vao sheath qua nho. 5 khong lay duoc, dung cu ket van hoac ton thuong cau truc → phau thuat.", "s": "ASD: 80% xảy ra trong 24 giờ đầu; 29% phải lấy bằng phẫu thuật; không có tử vong dù xử trí cách nào. Pilati 2026 Lấy qua da dụng cụ ASD/PFO:"}, {"i": "p41", "t": "H3. Tràn dịch màng tim, rối loạn nhịp, mạch máu", "v": "Xử trí biến chứng chung", "n": "h3. tran dich mang tim, roi loan nhip, mach mau h3. tran dich mang tim, roi loan nhip, mach mau tran dich, ep tim, erosion tut ha, nhip nhanh trong hoac sau thu thuat: sieu am ngay tim dich mang tim. thuc hanh ep tim: choc dich mang tim; dich tiep tuc ra hoac nghi erosion → ngoai khoa. tat ca ca erosion trong khao sat pilati deu phai mo. pilati 2026 tran dich it sau 24 gio dong asd: theo doi sat. amin 2004 roi loan nhip va dan truyen block nhi that moi khi tha dung cu vsd: thu hoi dung cu. thuc hanh block hai bo hoac ba bo thoang qua sau dong vsd: nguy co block hoan toan ve sau, can theo doi ecg lau dai. esc 2020 mach mau stent hep eo bang stent co mang: ton thuong mach cho choc la bien chung hay gap nhat. taggart 2016 vo, boc tach dmc khi nong/dat stent: co san stent co mang cuu nguy. thuc hanh cho doi chieu nguon lieu thuoc xu tri (atropin, adrenalin, protamin trung hoa heparin) cho nguoi lon va tre em (mg/kg): se dua vao phu luc sau khi doi chieu nguon duoc.", "s": "Tràn dịch, ép tim, erosion Tụt HA, nhịp nhanh trong hoặc sau thủ thuật: siêu âm ngay tìm dịch màng tim. thực hành Ép tim: chọc dịch màng tim"}, {"i": "TT", "t": "Thẻ 1. Ngưỡng quyết định", "v": "Thẻ tra cứu nhanh", "n": "the 1. nguong quyet dinh the 1. nguong quyet dinh benh nguong nguon asd, vsd, pda: khong pah pvr <3 wu (esc) · ≤2 wu (acc/aha) [1] [2] vung xam 3–5 wu (esc) · >2 den <5 wu (acc/aha), can qp:qs >1,5 [1] [2] pvr cao ≥5 wu (esc iib) · 5–8 wu, chi khi ve <5 wu sau dieu tri pah (acc/aha) [1] [2] vsd, pda: co hai eisenmenger hoac pvr >10 wu [2] pda: khong dong giam bao hoa chi duoi khi gang suc (spo₂ <90%) [1] hep eo dmc dinh–dinh ≥20 mmhg; hoac hep ≥50% so voi dmc ngang co hoanh; ty so eo <0,5–0,7 [1] [2] hep van dmp nang chenh ap dinh >64 mmhg (>4 m/s) [1] [2] hep nhanh dmp hep >50% duong kinh va rvsp >50 mmhg [1] pfo sau dot quy 18–60 tuoi: dong (manh); rope ≥7 loi nhieu hon [13] ⚠ dinh nghia pah · acc/aha 2025 mpap >20 mmhg, pvr >2 wu, pcwp ≤15 mmhg.", "s": "Bệnh Ngưỡng Nguồn ASD, VSD, PDA: không PAH PVR &lt;3 WU (ESC) · ≤2 WU (ACC/AHA) [1] [2] Vùng xám 3–5 WU (ESC) · &gt;2 đến &lt;5 WU (ACC/AHA)"}, {"i": "p43", "t": "Thẻ 2. Theo dõi sau can thiệp", "v": "Thẻ tra cứu nhanh", "n": "the 2. theo doi sau can thiep the 2. theo doi sau can thiep sau thu thuat esc 2020 dong vsd bang dung cu deu trong 2 nam dau, sau do moi 2–5 nam dong pda, khong ton luu, that trai va pap binh thuong khong can theo doi dinh ky sau 6 thang pda con roi loan that trai hoac pah moi 1–3 nam hep eo dmc (moi bn) it nhat moi nam; hinh anh dmc moi 3–5 nam hep van dmp nhe hoac ton luu nhe moi 5 nam acc/aha 2025 · kham achd (thang) a b c d pda (bang 18) 36–60 12–60 6–12 3–6 hep eo dmc (bang 24) 24 24 12 6 hep van dmp (bang 28) 36–60 24 6–12 3–6 dan bn quay lai ngay dau nguc, kho tho, ngat sau dong asd (erosion); hoi hop sau dong pfo (rung nhi); ha tay cao tro lai sau stent hep eo.", "s": "Sau thủ thuật ESC 2020 Đóng VSD bằng dụng cụ Đều trong 2 năm đầu, sau đó mỗi 2–5 năm Đóng PDA, không tồn lưu, thất trái và PAP bình thường K"}, {"i": "VT", "t": "Viết tắt", "v": "Viết tắt", "n": "viet tat viet tat achd benh tim bam sinh nguoi lon pcwp ap luc mao mach phoi bit asd thong lien nhi pda con ong dong mach cmr cong huong tu tim pe thuyen tac phoi coa hep eo dong mach chu pfo lo bau duc dci benh giam ap (tho lan) ph tang ap phoi dcrv that phai hai buong pvr khang luc mach phoi dvt huyet khoi tm sau qp:qs ty le luu luong phoi/he thong gdmt dieu tri noi khoa theo khuyen cao rope thang diem nguy co nguoc dong pfo ice sieu am trong buong tim rvsp ap luc tam thu that phai ie viem noi tam mac nhiem khuan tee sieu am tim qua thuc quan loe muc chung cu tia thieu mau nao thoang qua mig chenh ap tuc thoi toi da vsd thong lien that mpap ap luc dmp trung binh wu don vi wood pah tang ap dm phoi", "s": "ACHD Bệnh tim bẩm sinh người lớn PCWP Áp lực mao mạch phổi bít ASD Thông liên nhĩ PDA Còn ống động mạch CMR Cộng hưởng từ tim PE Thuyên tắc "}, {"i": "TL", "t": "Tài liệu tham khảo", "v": "Tài liệu tham khảo", "n": "tai lieu tham khao tai lieu tham khao baumgartner h, de backer j, babu-narayan sv, et al. 2020 esc guidelines for the management of adult congenital heart disease. eur heart j 2021;42:563-645. doi:10.1093/eurheartj/ehaa554 gurvitz m, krieger ev, et al. 2025 acc/aha/hrs/isachd/scai guideline for the management of adults with congenital heart disease. j am coll cardiol 2026;87:822-976. doi:10.1016/j.jacc.2025.09.006 amin z, hijazi zm, bass jl, et al. erosion of amplatzer septal occluder device after closure of secundum atrial septal defects. catheter cardiovasc interv 2004;63:496-502. doi:10.1002/ccd.20211 crawford gb, brindis rg, krucoff mw, et al. percutaneous atrial septal occluder devices and cardiac erosion: a review. catheter cardiovasc interv 2012;80:157-67. doi:10.1002/ccd.24347 thomson jdr, qureshi sa. device closure of secundum atrial septal defect and the risk of cardiac erosion. echo res pract 2015;2:r73-8. doi:10.1530/erp-15-0023 pilati m, kraseman t, gnan e, et al. erosion and embolization after transcatheter atrial septal defect closure: findings from a multicenter international survey. int j cardiol 2026;464:134746. doi:10.1016/j.ijcard.2026.134746 santhanam h, yang l, chen z, et al. a meta-analysis of transcatheter device closure of perimembranous ventricular septal defect. int j cardiol 2018;254:75-83. doi:10.1016/j.ijcard.2017.12.011 el-kadeem s, el nemr s, el amrousy d, et al. comparison of transcatheter versus surgical closure of perimembranous vsd in pediatric patients: a systematic review and meta-analysis. j saudi heart assoc 2019;31:188-97. doi:10.1016/j.jsha.2019.06.002 kabadayı b, et al. konar-mfo in transcatheter ventricular septal defect closure: a systematic review and meta-analysis. catheter cardiovasc interv 2025;106:325-35. doi:10.1002/ccd.31560 krichenko a, benson ln, burrows p, et al. angiographic classification of the isolated, persistently patent ductus arteriosus and implications for percutaneous catheter occlusion. am j cardiol 1989;63:877-80. doi:10.1016/0002-9149(89)90064-7 bischoff ar, jasani b, sathanandam sk, et al. percutaneous closure of patent ductus arteriosus in infants 1.5 kg or less: a meta-analysis. j pediatr 2021;230:84-92. doi:10.1016/j.jpeds.2020.10.035 mitra s, et al. early treatment versus expectant management of hemodynamically significant patent ductus arteriosus for preterm infants. cochrane database syst rev 2025. doi:10.1002/14651858.cd013278.pub3", "s": "Baumgartner H, De Backer J, Babu-Narayan SV, et al. 2020 ESC Guidelines for the management of adult congenital heart disease. Eur Heart J 20"}, {"i": "p46", "t": "Tài liệu tham khảo (tiếp)", "v": "Tài liệu tham khảo", "n": "tai lieu tham khao (tiep) tai lieu tham khao (tiep) kavinsky cj, szerlip m, goldsweig am, et al. scai guidelines for the management of patent foramen ovale. j soc cardiovasc angiogr interv 2022;1:100039. doi:10.1016/j.jscai.2022.100039 saver jl, kent dm, kasner se, et al. patent foramen ovale closure in stroke and the pascal classification system. jama neurol 2026;83:242-9. doi:10.1001/jamaneurol.2025.5446 pristipino c, sievert h, d'ascenzo f, et al. european position paper on the management of patients with patent foramen ovale. eur heart j 2019;40:3182-95. doi:10.1093/eurheartj/ehy649 kaul ua, singh b, tyagi s, et al. long-term results after balloon pulmonary valvuloplasty in adults. am heart j 1993;126:1152-5. doi:10.1016/0002-8703(93)90668-y jarrar m, betbout f, farhat mb, et al. long-term invasive and noninvasive results of percutaneous balloon pulmonary valvuloplasty in children, adolescents, and adults. am heart j 1999;138:950-4. doi:10.1016/s0002-8703(99)70022-0 galian-gay l, gordon b, marsal jr, et al. determinants of long-term outcome of repaired pulmonary valve stenosis. rev esp cardiol 2020;73:131-8. doi:10.1016/j.rec.2019.02.014 meadows j, minahan m, mcelhinney db, et al. intermediate outcomes in the prospective, multicenter coarctation of the aorta stent trial (coast). circulation 2015;131:1656-64. doi:10.1161/circulationaha.114.013937 taggart nw, minahan m, cabalka ak, et al. immediate outcomes of covered stent placement for treatment or prevention of aortic wall injury associated with coarctation of the aorta (coast ii). jacc cardiovasc interv 2016;9:484-93. doi:10.1016/j.jcin.2015.11.038 holzer rj, gauvreau k, mcenaney k, et al. long-term outcomes of the coarctation of the aorta stent trials. circ cardiovasc interv 2021;14:e010308. doi:10.1161/circinterventions.120.010308 khosravi a, mirbod sm, boshtam m, et al. various techniques for transcatheter retrieval of the atrial septal defect or patent foramen ovale closure devices: a systematic review. j invasive cardiol 2024;36(4). doi:10.25270/jic/23.00290 fujii t, sugiyama h, kanazawa h, et al. transcatheter retrieval of atrial septal defect and patent ductus arteriosus occluder: a guidance for device retrieval based on comprehensive bench tests. cardiol young 2023;33:1597-605. doi:10.1017/s1047951122002864 nhan \"thuc hanh\": thuc hanh pho bien, chua co khuyen cao chinh thuc. hop tim \"cho doi chieu nguon\": noi dung chua co so lieu da kiem.", "s": "Kavinsky CJ, Szerlip M, Goldsweig AM, et al. SCAI guidelines for the management of patent foramen ovale. J Soc Cardiovasc Angiogr Interv 202"}];
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const MAP={"A": "A", "A1": "A", "A2": "A", "p3": "A", "A3": "A", "p5": "A", "A4": "A", "p7": "A", "A5": "A", "B": "B", "p10": "B", "p11": "B", "p12": "B", "p13": "B", "p14": "B", "p15": "B", "p16": "B", "C": "C", "p18": "C", "p19": "C", "p20": "C", "p21": "C", "p22": "C", "D": "D", "p24": "D", "p25": "D", "p26": "D", "p27": "D", "E": "E", "p29": "E", "p30": "E", "F": "F", "p32": "F", "p33": "F", "G": "G", "p35": "G", "p36": "G", "p37": "G", "p38": "G", "H": "H", "p40": "H", "p41": "H", "TT": "TT", "p43": "TT", "VT": "VT", "TL": "TL", "p46": "TL"};
+function show(){
+  let h=decodeURIComponent(location.hash.slice(1))||'home';
+  let v=MAP[h]||(document.getElementById('v-'+h)?h:'home');
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  const el=MAP[h]&&h!==v?document.getElementById('a-'+h):null;
+  if(el)el.scrollIntoView();else scrollTo(0,0);
+  $('#nav').classList.remove('open');$('#res').hidden=true;
+}
+addEventListener('hashchange',show);show();
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+const q=$('#q'),res=$('#res');
+q.oninput=()=>{
+  const t=norm(q.value).trim();if(t.length<2){res.hidden=true;return}
+  const w=t.split(' ');
+  const hit=IDX.filter(x=>w.every(k=>x.n.includes(k))).sort((a,b)=>w.every(k=>norm(b.t).includes(k))-w.every(k=>norm(a.t).includes(k))).slice(0,30);
+  res.innerHTML=hit.length?hit.map(x=>`<a href="#${x.i}"><b>${x.t}</b><span>${x.v}</span><small>${x.s}</small></a>`).join(''):'<p>Không có kết quả.</p>';
+  res.hidden=false;
+};
+res.onclick=()=>{q.value='';};
+let fs=+localStorage.getItem('fs')||16;
+function setfs(n){fs=Math.max(13,Math.min(22,n));document.documentElement.style.setProperty('--fs',fs+'px');localStorage.setItem('fs',fs)}
+setfs(fs);$('#fm').onclick=()=>setfs(fs-1);$('#fp').onclick=()=>setfs(fs+1);$('#f0').onclick=()=>setfs(16);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
