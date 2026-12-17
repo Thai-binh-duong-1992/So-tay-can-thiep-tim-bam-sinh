@@ -12,4 +12,4 @@ Nguồn in sotay.html được sinh từ src/gen.py; bản web sinh từ sotay.h
     python3 build_web.py <thư mục xuất>
 
 Các tệp ở gốc kho: index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, logo.png.
-Mỗi lần cập nhật nhớ tăng tên CACHE trong sw.js (hiện sotay-ctbs-v1).
+Mỗi lần cập nhật nhớ tăng tên CACHE trong sw.js (hiện sotay-ctbs-v3).
